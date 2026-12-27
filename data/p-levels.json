@@ -1,7 +1,7 @@
 {
   "version": 1,
   "overview": {
-    "fetchedAt": "2026-12-27T04:47:14.370Z",
+    "fetchedAt": "2026-12-27T04:55:26.413Z",
     "data": {
       "currentDay": 91,
       "day": 90,
@@ -88,7 +88,7 @@
   },
   "addresses": {
     "0x5f717b03dbc1dc32725fdfb1e47043cbb6b5edab": {
-      "fetchedAt": "2026-12-27T04:47:15.139Z",
+      "fetchedAt": "2026-12-27T04:55:26.968Z",
       "data": {
         "evaluated": false,
         "level": null,
@@ -102,7 +102,7 @@
       }
     },
     "0xe98f3366ac45a799531e5e779079b364fabccc00": {
-      "fetchedAt": "2026-12-27T04:47:15.139Z",
+      "fetchedAt": "2026-12-27T04:55:26.968Z",
       "data": {
         "evaluated": false,
         "level": null,
@@ -128,6 +128,774 @@
           "0.000000000000000000"
         ],
         "directCount": 16,
+        "reason": "ve_below_p1",
+        "lastEvaluatedDay": 90,
+        "currentDay": 91
+      }
+    },
+    "0xf06ae7b2a50cfd692ec7d2f3f9e400e61fb7eb36": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": false,
+        "level": null,
+        "veUsd": null,
+        "selfPower": null,
+        "zones": null,
+        "directCount": null,
+        "reason": null,
+        "lastEvaluatedDay": null,
+        "currentDay": 91
+      }
+    },
+    "0xce359f53b204e1b82b11eb5a6636dbb11fbcf543": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": true,
+        "level": 2,
+        "veUsd": "18776.691847990408537493",
+        "selfPower": "80297.853780486860366710",
+        "zones": [
+          "1031650.162552568863379438",
+          "261938.291439011952450471",
+          "189265.990586520742440281"
+        ],
+        "directCount": 19,
+        "reason": null,
+        "lastEvaluatedDay": 90,
+        "currentDay": 91
+      }
+    },
+    "0x24e56aca4e1daf6feedc621139a7fb37e83cd4d8": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": true,
+        "level": 2,
+        "veUsd": "3288.478343223565811767",
+        "selfPower": "4099.900905107843513203",
+        "zones": [
+          "1170794.112263605857124798",
+          "165929.337415009933192141",
+          "164436.623567289698366311"
+        ],
+        "directCount": 18,
+        "reason": null,
+        "lastEvaluatedDay": 90,
+        "currentDay": 91
+      }
+    },
+    "0xce6a9a0c3897babd97721c2faa855b79c0280e9b": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": false,
+        "level": null,
+        "veUsd": null,
+        "selfPower": null,
+        "zones": null,
+        "directCount": null,
+        "reason": null,
+        "lastEvaluatedDay": null,
+        "currentDay": 91
+      }
+    },
+    "0x6a151f8d91ecab837b992fdd4bca2aae482a0733": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": false,
+        "level": null,
+        "veUsd": null,
+        "selfPower": null,
+        "zones": null,
+        "directCount": null,
+        "reason": null,
+        "lastEvaluatedDay": null,
+        "currentDay": 91
+      }
+    },
+    "0x7b75936d39eb3b8a6a90ce4c9d57abd95d5cbe1d": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": false,
+        "level": null,
+        "veUsd": null,
+        "selfPower": null,
+        "zones": null,
+        "directCount": null,
+        "reason": null,
+        "lastEvaluatedDay": null,
+        "currentDay": 91
+      }
+    },
+    "0x9fff960cd29c1f094453b7c37a48197aa4027710": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": false,
+        "level": null,
+        "veUsd": null,
+        "selfPower": null,
+        "zones": null,
+        "directCount": null,
+        "reason": null,
+        "lastEvaluatedDay": null,
+        "currentDay": 91
+      }
+    },
+    "0xb1e543ca8a2315649b2f0d2030f7a5dd32a93147": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": false,
+        "level": null,
+        "veUsd": null,
+        "selfPower": null,
+        "zones": null,
+        "directCount": null,
+        "reason": null,
+        "lastEvaluatedDay": null,
+        "currentDay": 91
+      }
+    },
+    "0xd6b28ae0f1a016933f668b2dffac93155f8d201f": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": false,
+        "level": null,
+        "veUsd": null,
+        "selfPower": null,
+        "zones": null,
+        "directCount": null,
+        "reason": null,
+        "lastEvaluatedDay": null,
+        "currentDay": 91
+      }
+    },
+    "0xf220876265bff051076bc71adb19c6dbe6ca67a7": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": false,
+        "level": null,
+        "veUsd": null,
+        "selfPower": null,
+        "zones": null,
+        "directCount": null,
+        "reason": null,
+        "lastEvaluatedDay": null,
+        "currentDay": 91
+      }
+    },
+    "0xdeb3bc191f653579497ef45d58458436baee9054": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": true,
+        "level": 0,
+        "veUsd": "0.000000000000000000",
+        "selfPower": "45315.215154100482822803",
+        "zones": [
+          "0.000000000000000000",
+          "0.000000000000000000",
+          "0.000000000000000000"
+        ],
+        "directCount": 6,
+        "reason": "ve_below_p1",
+        "lastEvaluatedDay": 90,
+        "currentDay": 91
+      }
+    },
+    "0x78d0aa91768f034935834f68926fca88e77c3974": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": false,
+        "level": null,
+        "veUsd": null,
+        "selfPower": null,
+        "zones": null,
+        "directCount": null,
+        "reason": null,
+        "lastEvaluatedDay": null,
+        "currentDay": 91
+      }
+    },
+    "0x1968b6f151e5410ffaa31f4d57225ac1fc49d19a": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": false,
+        "level": null,
+        "veUsd": null,
+        "selfPower": null,
+        "zones": null,
+        "directCount": null,
+        "reason": null,
+        "lastEvaluatedDay": null,
+        "currentDay": 91
+      }
+    },
+    "0x5a62ee6ff268b508af37c6426fb176746a4aeebb": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": false,
+        "level": null,
+        "veUsd": null,
+        "selfPower": null,
+        "zones": null,
+        "directCount": null,
+        "reason": null,
+        "lastEvaluatedDay": null,
+        "currentDay": 91
+      }
+    },
+    "0x58e17e4b3ea21ef0d3eacd4dafe8a73c135552e8": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": true,
+        "level": 1,
+        "veUsd": "1267.366824761667990140",
+        "selfPower": "6491.773722626557958375",
+        "zones": [
+          "59043.254326031595801183",
+          "57366.834545883982034660",
+          "51269.623971555743372986"
+        ],
+        "directCount": 18,
+        "reason": null,
+        "lastEvaluatedDay": 90,
+        "currentDay": 91
+      }
+    },
+    "0xbbc11ae41590702d895061b6c00b86b2a25bfcfc": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": false,
+        "level": null,
+        "veUsd": null,
+        "selfPower": null,
+        "zones": null,
+        "directCount": null,
+        "reason": null,
+        "lastEvaluatedDay": null,
+        "currentDay": 91
+      }
+    },
+    "0x70aed70e7edc8326001a196ee187cf814ee44cd0": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": false,
+        "level": null,
+        "veUsd": null,
+        "selfPower": null,
+        "zones": null,
+        "directCount": null,
+        "reason": null,
+        "lastEvaluatedDay": null,
+        "currentDay": 91
+      }
+    },
+    "0x0eb305b146a537c11f84256e7fea0632267b6226": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": false,
+        "level": null,
+        "veUsd": null,
+        "selfPower": null,
+        "zones": null,
+        "directCount": null,
+        "reason": null,
+        "lastEvaluatedDay": null,
+        "currentDay": 91
+      }
+    },
+    "0xb1bed11c4777574001391f0acb7b10ed718755e7": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": true,
+        "level": 0,
+        "veUsd": "0.000000000000000000",
+        "selfPower": "0.000000000000000000",
+        "zones": [
+          "4045671.625047354231518793",
+          "0.000000000000000000",
+          "0.000000000000000000"
+        ],
+        "directCount": 4,
+        "reason": "ve_below_p1",
+        "lastEvaluatedDay": 90,
+        "currentDay": 91
+      }
+    },
+    "0x9dfc9b775ec3849450954700100cf3b75131423f": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": true,
+        "level": 0,
+        "veUsd": "0.000000000000000000",
+        "selfPower": "66137.322470517795779899",
+        "zones": [
+          "0.000000000000000000",
+          "0.000000000000000000",
+          "0.000000000000000000"
+        ],
+        "directCount": 0,
+        "reason": "few_directs",
+        "lastEvaluatedDay": 90,
+        "currentDay": 91
+      }
+    },
+    "0x7ee9127b35e5d674af875c11a83d25da26905ef2": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": false,
+        "level": null,
+        "veUsd": null,
+        "selfPower": null,
+        "zones": null,
+        "directCount": null,
+        "reason": null,
+        "lastEvaluatedDay": null,
+        "currentDay": 91
+      }
+    },
+    "0x78334aab572ec86731e49005643286e1fce2995a": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": true,
+        "level": 0,
+        "veUsd": "1155.321991916754718706",
+        "selfPower": "39342.670277179582607086",
+        "zones": [
+          "0.000000000000000000",
+          "0.000000000000000000",
+          "0.000000000000000000"
+        ],
+        "directCount": 2,
+        "reason": "few_directs",
+        "lastEvaluatedDay": 90,
+        "currentDay": 91
+      }
+    },
+    "0x3ed2a85211611591f06ddd6330776258b7325353": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": true,
+        "level": 0,
+        "veUsd": "1878.572344580088973506",
+        "selfPower": "32562.671290792438702111",
+        "zones": [
+          "677.064037542574573745",
+          "400.913434460292607719",
+          "329.762501819440102597"
+        ],
+        "directCount": 9,
+        "reason": "zones_below_p1",
+        "lastEvaluatedDay": 90,
+        "currentDay": 91
+      }
+    },
+    "0x90014970e3b6e7e25dc965fd229399ec6855fe8e": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": true,
+        "level": 1,
+        "veUsd": "12621.927912669223692877",
+        "selfPower": "7773.543948893959735354",
+        "zones": [
+          "149401.660574424360771978",
+          "97875.117700122302416955",
+          "85044.433455692763457656"
+        ],
+        "directCount": 4,
+        "reason": null,
+        "lastEvaluatedDay": 90,
+        "currentDay": 91
+      }
+    },
+    "0xfaeb0e8936d14237215232c13badf57ddd219047": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": false,
+        "level": null,
+        "veUsd": null,
+        "selfPower": null,
+        "zones": null,
+        "directCount": null,
+        "reason": null,
+        "lastEvaluatedDay": null,
+        "currentDay": 91
+      }
+    },
+    "0x2367e9b06d3e0c3bc2f55c420554617b7c160f4f": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": true,
+        "level": 0,
+        "veUsd": "0.000000000000000000",
+        "selfPower": "0.000000000000000000",
+        "zones": [
+          "7773.543948893949275720",
+          "0.000000000000000000",
+          "0.000000000000000000"
+        ],
+        "directCount": 11,
+        "reason": "ve_below_p1",
+        "lastEvaluatedDay": 90,
+        "currentDay": 91
+      }
+    },
+    "0x8bd6828f478658192332c0b82e6f0e6d3797e587": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": false,
+        "level": null,
+        "veUsd": null,
+        "selfPower": null,
+        "zones": null,
+        "directCount": null,
+        "reason": null,
+        "lastEvaluatedDay": null,
+        "currentDay": 91
+      }
+    },
+    "0xdaee117e4c896c4d86a7e9be9fbc8302f6a3c179": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": true,
+        "level": 0,
+        "veUsd": "0.000000000000000000",
+        "selfPower": "1344.553825712482059248",
+        "zones": [
+          "0.000000000000000000",
+          "0.000000000000000000",
+          "0.000000000000000000"
+        ],
+        "directCount": 0,
+        "reason": "few_directs",
+        "lastEvaluatedDay": 90,
+        "currentDay": 91
+      }
+    },
+    "0xa09be5f3a0012e74dfcc9a2f0ef76dce5f504ebc": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": false,
+        "level": null,
+        "veUsd": null,
+        "selfPower": null,
+        "zones": null,
+        "directCount": null,
+        "reason": null,
+        "lastEvaluatedDay": null,
+        "currentDay": 91
+      }
+    },
+    "0x7d2afec0043c349bdf35a0a053deb5247f99049f": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": false,
+        "level": null,
+        "veUsd": null,
+        "selfPower": null,
+        "zones": null,
+        "directCount": null,
+        "reason": null,
+        "lastEvaluatedDay": null,
+        "currentDay": 91
+      }
+    },
+    "0xa534939b30f8d5e52c174ea66cf3c317e43aeffa": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": true,
+        "level": 0,
+        "veUsd": "0.000000000000000000",
+        "selfPower": "41866.927169795097768388",
+        "zones": [
+          "0.000000000000000000",
+          "0.000000000000000000",
+          "0.000000000000000000"
+        ],
+        "directCount": 0,
+        "reason": "few_directs",
+        "lastEvaluatedDay": 90,
+        "currentDay": 91
+      }
+    },
+    "0x224bcff760e093c59be213e24109d68e61301c32": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": true,
+        "level": 0,
+        "veUsd": "0.000000000000000000",
+        "selfPower": "49326.146059824455538116",
+        "zones": [
+          "0.000000000000000000",
+          "0.000000000000000000",
+          "0.000000000000000000"
+        ],
+        "directCount": 0,
+        "reason": "few_directs",
+        "lastEvaluatedDay": 90,
+        "currentDay": 91
+      }
+    },
+    "0x9b6e134447f54aaf50877e2541abbbf673173225": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": true,
+        "level": 0,
+        "veUsd": "0.000000000000000000",
+        "selfPower": "44555.369450595118146898",
+        "zones": [
+          "0.000000000000000000",
+          "0.000000000000000000",
+          "0.000000000000000000"
+        ],
+        "directCount": 0,
+        "reason": "few_directs",
+        "lastEvaluatedDay": 90,
+        "currentDay": 91
+      }
+    },
+    "0x40666bcd20c2fda80eacbb9608fdc60fc596266f": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": true,
+        "level": 3,
+        "veUsd": "7353.658247694357170870",
+        "selfPower": "7883.077155607925118585",
+        "zones": [
+          "14712590.479707643691122356",
+          "2779589.749090505916384921",
+          "1125489.198910640488925296"
+        ],
+        "directCount": 15,
+        "reason": null,
+        "lastEvaluatedDay": 90,
+        "currentDay": 91
+      }
+    },
+    "0xe720453bcc2b0d13b625d832669f676380522df1": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": true,
+        "level": 3,
+        "veUsd": "11516.641948035098337670",
+        "selfPower": "43216.680315234149768858",
+        "zones": [
+          "1346269.184188417513743849",
+          "1148078.526453357016154505",
+          "922531.298948248386004516"
+        ],
+        "directCount": 15,
+        "reason": null,
+        "lastEvaluatedDay": 90,
+        "currentDay": 91
+      }
+    },
+    "0x514fb3e49bd47af5dd01419fbd76891fbec71acc": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": false,
+        "level": null,
+        "veUsd": null,
+        "selfPower": null,
+        "zones": null,
+        "directCount": null,
+        "reason": null,
+        "lastEvaluatedDay": null,
+        "currentDay": 91
+      }
+    },
+    "0x276b494d393f03889803983daf3efb72b5c99edb": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": true,
+        "level": 0,
+        "veUsd": "0.000000000000000000",
+        "selfPower": "27111.393395219925686707",
+        "zones": [
+          "0.000000000000000000",
+          "0.000000000000000000",
+          "0.000000000000000000"
+        ],
+        "directCount": 2,
+        "reason": "few_directs",
+        "lastEvaluatedDay": 90,
+        "currentDay": 91
+      }
+    },
+    "0x7314cc342eefc8a983f70da23f06d826cc4f7d05": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": false,
+        "level": null,
+        "veUsd": null,
+        "selfPower": null,
+        "zones": null,
+        "directCount": null,
+        "reason": null,
+        "lastEvaluatedDay": null,
+        "currentDay": 91
+      }
+    },
+    "0xc6cdb888fdab7c4021dbd6d99617eca0f7f16963": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": false,
+        "level": null,
+        "veUsd": null,
+        "selfPower": null,
+        "zones": null,
+        "directCount": null,
+        "reason": null,
+        "lastEvaluatedDay": null,
+        "currentDay": 91
+      }
+    },
+    "0x0a9d6c04b00d8ca6f53f63be5bc75f21d6cca4b2": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": true,
+        "level": 0,
+        "veUsd": "0.000000000000000000",
+        "selfPower": "49154.763291092997223458",
+        "zones": [
+          "0.000000000000000000",
+          "0.000000000000000000",
+          "0.000000000000000000"
+        ],
+        "directCount": 0,
+        "reason": "few_directs",
+        "lastEvaluatedDay": 90,
+        "currentDay": 91
+      }
+    },
+    "0x0403d6289260780739692dd13684a52e419d5686": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": true,
+        "level": 0,
+        "veUsd": "0.000000000000000000",
+        "selfPower": "24920.966285949637041043",
+        "zones": [
+          "0.000000000000000000",
+          "0.000000000000000000",
+          "0.000000000000000000"
+        ],
+        "directCount": 0,
+        "reason": "few_directs",
+        "lastEvaluatedDay": 90,
+        "currentDay": 91
+      }
+    },
+    "0x130df6877515f0bfdbdd7a213c35a023839d346e": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": false,
+        "level": null,
+        "veUsd": null,
+        "selfPower": null,
+        "zones": null,
+        "directCount": null,
+        "reason": null,
+        "lastEvaluatedDay": null,
+        "currentDay": 91
+      }
+    },
+    "0x74524e3a5961d001fd85921103c0794bee66eb4e": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": true,
+        "level": 0,
+        "veUsd": "0.000000000000000000",
+        "selfPower": "106393.301764754716331353",
+        "zones": [
+          "0.000000000000000000",
+          "0.000000000000000000",
+          "0.000000000000000000"
+        ],
+        "directCount": 5,
+        "reason": "ve_below_p1",
+        "lastEvaluatedDay": 90,
+        "currentDay": 91
+      }
+    },
+    "0xca1c590feb1a2ba60235c21f32775b538d7741f8": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": false,
+        "level": null,
+        "veUsd": null,
+        "selfPower": null,
+        "zones": null,
+        "directCount": null,
+        "reason": null,
+        "lastEvaluatedDay": null,
+        "currentDay": 91
+      }
+    },
+    "0x0cc56aea41d2e815b4168663f86e440bdacad759": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": true,
+        "level": 0,
+        "veUsd": "0.000000000000000000",
+        "selfPower": "32884.097373216303692077",
+        "zones": [
+          "0.000000000000000000",
+          "0.000000000000000000",
+          "0.000000000000000000"
+        ],
+        "directCount": 0,
+        "reason": "few_directs",
+        "lastEvaluatedDay": 90,
+        "currentDay": 91
+      }
+    },
+    "0x924a28b77219efc8f09da2008ba49dd267f63d2a": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": true,
+        "level": 0,
+        "veUsd": "0.000000000000000000",
+        "selfPower": "10303.352091609047905232",
+        "zones": [
+          "16040.007412113806497700",
+          "994.573062123496342370",
+          "0.000000000000000000"
+        ],
+        "directCount": 19,
+        "reason": "ve_below_p1",
+        "lastEvaluatedDay": 90,
+        "currentDay": 91
+      }
+    },
+    "0xd47e0d4606f36cb1f76f1cdcead0d635882a3e11": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": true,
+        "level": 0,
+        "veUsd": "0.000000000000000000",
+        "selfPower": "0.000000000000000000",
+        "zones": [
+          "547607.894558594934451667",
+          "0.000000000000000000",
+          "0.000000000000000000"
+        ],
+        "directCount": 3,
+        "reason": "ve_below_p1",
+        "lastEvaluatedDay": 90,
+        "currentDay": 91
+      }
+    },
+    "0x5fd6191277380d26d1f65cc6727771a2bdeda670": {
+      "fetchedAt": "2026-12-27T04:59:54.269Z",
+      "data": {
+        "evaluated": true,
+        "level": 0,
+        "veUsd": "153.537162778180348290",
+        "selfPower": "15590.656307194304553205",
+        "zones": [
+          "114627.156506827423882384",
+          "21863.694286694452265884",
+          "2799.193822526698882904"
+        ],
+        "directCount": 19,
         "reason": "ve_below_p1",
         "lastEvaluatedDay": 90,
         "currentDay": 91
