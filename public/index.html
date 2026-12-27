@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#070b12" />
+    <meta
+      name="description"
+      content="AiLGNS 大户雷达：监测 Anubis 链 AiLGNS 大户持仓、DEX 买卖、卖池流向与 OTC 大单。"
+    />
+    <title>AiLGNS 大户雷达 · Whale Radar</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <div class="grain"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#flow" aria-label="AiLGNS 大户雷达首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" role="img">
+            <circle cx="22" cy="22" r="20" fill="none" stroke="currentColor" stroke-opacity=".22" />
+            <circle cx="22" cy="22" r="13" fill="none" stroke="currentColor" stroke-opacity=".44" />
+            <path d="M22 22 35 12M22 22l-8 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="22" cy="22" r="3.2" fill="currentColor" />
+            <circle cx="32" cy="14" r="2" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-kicker">ANUBIS · AiLGNS INTELLIGENCE</span>
+          <span class="brand-name">Whale Radar <em>大户雷达</em></span>
+        </span>
+      </a>
+
+      <nav class="main-tabs" aria-label="主导航">
+        <button class="tab-link is-active" data-tab="flow" type="button"><span>01</span>资金流向</button>
+        <button class="tab-link" data-tab="whales" type="button"><span>02</span>大户榜</button>
+        <button class="tab-link" data-tab="otc" type="button"><span>03</span>OTC 大单</button>
+        <button class="tab-link" data-tab="protocol" type="button"><span>04</span>协议地址</button>
+      </nav>
+
+      <div class="top-actions">
+        <div class="live-chip" id="liveChip">
+          <i class="live-dot"></i>
+          <span id="liveText">连接数据中</span>
+        </div>
+        <button class="refresh-btn" id="refreshBtn" type="button" title="立即刷新链上数据">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7" /></svg>
+          <span>刷新数据</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="tab-panel is-active" id="tab-flow" aria-labelledby="flowTitle">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><i></i> LIVE ON-CHAIN FLOW INTELLIGENCE</div>
+            <h1 id="flowTitle">钱往哪走，<br /><span>比谁喊单更诚实。</span></h1>
+            <p class="hero-sub">
+              盯住 Anubis 链上的 AiLGNS 大户钱包。把 DEX 买入、卖到池子、OTC 换手和普通转账分开看，
+              先看资金动向，再决定要不要跟。
+            </p>
+            <div class="hero-meta">
+              <span>数据口径：近 24 小时</span><span class="sep"></span>
+              <span id="heroBlock">区块 —</span><span class="sep"></span>
+              <span>协议日 <b id="heroDay">—</b></span>
+            </div>
+          </div>
+          <div class="hero-ticker">
+            <div class="ticker-head">
+              <div class="token-id">
+                <span class="coin-mark">A</span>
+                <div><b>AiLGNS</b><small>Anubis · DAI 主池</small></div>
+              </div>
+              <span class="dex-pill">ROCKETSWAP</span>
+            </div>
+            <div class="ticker-price"><span id="aiPrice">—</span><small>DAI</small></div>
+            <div class="ticker-line"></div>
+            <div class="ticker-stats">
+              <div><small>主池 AiLGNS</small><b id="poolAi">—</b></div>
+              <div><small>主池 DAI</small><b id="poolDai">—</b></div>
+              <div><small>总供应</small><b id="totalSupply">—</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="flow-layout">
+          <div class="flow-main panel">
+            <div class="panel-head">
+              <div>
+                <div class="eyebrow muted">MONEY TRAIL</div>
+                <h2>资金流向流水 <span class="live-word"><i></i>实时解码</span></h2>
+                <p>默认展示跟踪大户的动作；全市场活跃成交（单笔 ≥ <b id="notableLine">5</b> AiLGNS）也会进入视野。</p>
+              </div>
+              <div class="head-badge" id="eventBadge">—</div>
+            </div>
+
+            <div class="flow-toolbar">
+              <div class="scope-switch" role="group" aria-label="查看范围">
+                <button class="scope-btn is-active" data-scope="all" type="button">全部动态 <span id="scopeAllCount"></span></button>
+                <button class="scope-btn" data-scope="tracked" type="button">只看跟踪大户 <span id="scopeTrackedCount"></span></button>
+                <button class="scope-btn" data-scope="market" type="button">全市场活跃 <span id="scopeMarketCount"></span></button>
+              </div>
+              <div class="flow-search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+                <input id="flowSearch" type="search" placeholder="搜索地址 / 交易哈希 / 标签" autocomplete="off" />
+              </div>
+            </div>
+
+            <div class="chip-row" id="flowChips" role="group" aria-label="按行为筛选"></div>
+
+            <div class="table-wrap flow-table-wrap">
+              <table class="data-table flow-table">
+                <thead>
+                  <tr>
+                    <th>时间</th>
+                    <th>地址 / 来源</th>
+                    <th>行为</th>
+                    <th class="right">AiLGNS</th>
+                    <th class="right">折合 DAI</th>
+                    <th>对手方 / 去向</th>
+                    <th class="right">交易</th>
+                  </tr>
+                </thead>
+                <tbody id="flowBody"></tbody>
+              </table>
+              <div class="empty-state hidden" id="flowEmpty">
+                <div class="empty-icon">∅</div>
+                <b>当前筛选下没有记录</b>
+                <span>试一下更长时间窗口或换一个动作筛选。</span>
+              </div>
+            </div>
+            <div class="table-foot">
+              <span id="flowFootNote">—</span>
+              <button class="text-btn" id="flowMoreBtn" type="button">加载更多 <span>↓</span></button>
+            </div>
+          </div>
+
+          <aside class="flow-side">
+            <div class="panel side-panel">
+              <div class="panel-head compact">
+                <div>
+                  <div class="eyebrow muted">24H FLOW SIGNAL</div>
+                  <h2>谁在买，谁在卖</h2>
+                </div>
+                <span class="mini-tag">跟踪大户</span>
+              </div>
+              <div id="flowSignal"></div>
+            </div>
+
+            <div class="panel side-panel">
+              <div class="panel-head compact">
+                <div>
+                  <div class="eyebrow muted">MOST ACTIVE</div>
+                  <h2>最活跃的大户</h2>
+                </div>
+                <button class="text-btn small" data-goto="whales" type="button">完整榜单 →</button>
+              </div>
+              <div id="activeWhales" class="mini-list"></div>
+            </div>
+
+            <div class="panel side-panel otc-mini">
+              <div class="panel-head compact">
+                <div>
+                  <div class="eyebrow muted">OTC DESK</div>
+                  <h2>场外大单台</h2>
+                </div>
+                <span class="mini-tag violet">P2P</span>
+              </div>
+              <div id="otcMini"></div>
+            </div>
+
+            <div class="method-note">
+              <b>怎么读这张表？</b>
+              <p>“余额减少并换来资产”才计为卖出；“钱包 → 钱包”只是转仓，不直接算砸盘；“添加流动性”也不算卖出。</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-whales" aria-labelledby="whalesTitle">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow"><i></i> HOLDER MAP</div>
+            <h1 id="whalesTitle">大户榜，不按喊单量排。</h1>
+            <p>只展示外部钱包。协议金库、流动性池和合约单独放在「协议地址」，避免把协议自己的余额误当成巨鲸。</p>
+          </div>
+          <div class="rule-card">
+            <span>大户口径</span>
+            <div><b>核心</b> ≥ 20,000 AiLGNS</div>
+            <div><b>观察</b> ≥ 100 AiLGNS</div>
+            <div><b>兜底</b> 外部钱包 Top 50</div>
+          </div>
+        </div>
+
+        <div class="stat-strip" id="whaleStats"></div>
+
+        <div class="panel table-panel">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow muted">TIERED WHALE LIST</div>
+              <h2>外部大户持仓榜</h2>
+              <p>余额来自链上校验；“24h 净流向”是转账净额，不等于盈亏。</p>
+            </div>
+            <div class="whale-tools">
+              <div class="tier-switch" id="tierSwitch">
+                <button class="is-active" data-tier="all" type="button">全部</button>
+                <button data-tier="core" type="button">核心</button>
+                <button data-tier="watch" type="button">观察</button>
+                <button data-tier="fallback" type="button">Top 名单</button>
+              </div>
+              <div class="flow-search whale-search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+                <input id="whaleSearch" type="search" placeholder="搜索地址 / 标签" autocomplete="off" />
+              </div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table whales-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>外部钱包 / 标签</th>
+                  <th>层级</th>
+                  <th class="right">当前持仓 AiLGNS</th>
+                  <th class="right">约合 DAI</th>
+                  <th class="right">占总供应</th>
+                  <th class="right">24h 净流向</th>
+                  <th class="right">DEX 买 / 卖</th>
+                  <th class="right">动作数</th>
+                </tr>
+              </thead>
+              <tbody id="whaleBody"></tbody>
+            </table>
+          </div>
+          <div class="table-foot">
+            <span id="whaleFootNote">—</span>
+            <span class="foot-hint">点击任意钱包查看完整资金时间线 →</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-otc" aria-labelledby="otcTitle">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow"><i></i> OTC / P2P DESK</div>
+            <h1 id="otcTitle">场外大单，单独盯。</h1>
+            <p>
+              链上直接读取 AiLGNS/DAI 场外合约的实时挂单、成交与报价。OTC 更像“换手”，不等于卖进 DEX 池，
+              所以它在流向里单独标记。
+            </p>
+            <div class="heading-actions">
+              <a class="cta-link" href="https://otc.ailgns.io" target="_blank" rel="noreferrer">打开 otc.ailgns.io <span>↗</span></a>
+              <span class="muted small">数据来自链上合约，不依赖该网站接口</span>
+            </div>
+          </div>
+          <div class="otc-spot-card">
+            <span>DEX 现货基准</span>
+            <b id="otcSpot">—</b>
+            <small>DAI / AiLGNS · OTC 合约 getSpot</small>
+          </div>
+        </div>
+
+        <div class="kpi-grid otc-kpi-grid" id="otcStats"></div>
+
+        <div class="otc-panel-grid">
+          <div class="panel otc-book-panel">
+            <div class="panel-head">
+              <div>
+                <div class="eyebrow muted">LIVE ORDER BOOK</div>
+                <h2>当前挂单 <span class="soft-badge">未成交 · 仍在挂</span></h2>
+                <p>大额买单是真金白银托管 DAI；卖单可能托管 AiLGNS 或仅授权，合约会标注 escrow 状态。</p>
+              </div>
+              <div class="segmented small-seg" id="orderSideSwitch">
+                <button class="is-active" data-side="all" type="button">全部</button>
+                <button data-side="buy" type="button">买单</button>
+                <button data-side="sell" type="button">卖单</button>
+              </div>
+            </div>
+            <div class="chip-row" id="otcOrderChips"></div>
+            <div class="table-wrap">
+              <table class="data-table otc-table">
+                <thead>
+                  <tr>
+                    <th>方向</th>
+                    <th class="right">挂单价 DAI</th>
+                    <th class="right">AiLGNS 数量</th>
+                    <th class="right">订单名义值</th>
+                    <th>Maker</th>
+                    <th>托管</th>
+                    <th>到期时间</th>
+                  </tr>
+                </thead>
+                <tbody id="otcOrderBody"></tbody>
+              </table>
+              <div class="empty-state hidden" id="otcOrderEmpty">
+                <div class="empty-icon">∅</div><b>这个筛选下暂无挂单</b>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel otc-depth-panel">
+            <div class="panel-head compact">
+              <div>
+                <div class="eyebrow muted">PRICE LADDER</div>
+                <h2>价格位置</h2>
+              </div>
+              <span class="mini-tag violet">DAI / AiLGNS</span>
+            </div>
+            <div id="otcLadder"></div>
+          </div>
+        </div>
+
+        <div class="panel otc-fills-panel">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow muted">LARGE FILLS</div>
+              <h2>大单成交 <span class="soft-badge">已吃单成交</span></h2>
+              <p>按成交额筛选；这里是大额换手记录，和上方“还挂着的委托”不是一回事。</p>
+            </div>
+            <div class="fill-threshold">
+              <span>大单线</span>
+              <button data-otc-threshold="500" type="button">≥ $500</button>
+              <button data-otc-threshold="1000" type="button">≥ $1,000</button>
+              <button data-otc-threshold="2000" type="button">≥ $2,000</button>
+              <button data-otc-threshold="10000" type="button">≥ $10,000</button>
+            </div>
+          </div>
+          <div class="fills-summary" id="fillsSummary"></div>
+          <div class="table-wrap">
+            <table class="data-table fills-table">
+              <thead>
+                <tr>
+                  <th>成交时间</th>
+                  <th>吃单方方向</th>
+                  <th class="right">成交价 DAI</th>
+                  <th class="right">AiLGNS</th>
+                  <th class="right">成交额 DAI</th>
+                  <th class="right">卖家费</th>
+                  <th>Maker 挂单方</th>
+                  <th>Taker 吃单方</th>
+                  <th class="right">交易</th>
+                </tr>
+              </thead>
+              <tbody id="otcFillBody"></tbody>
+            </table>
+            <div class="empty-state hidden" id="otcFillEmpty">
+              <div class="empty-icon">∅</div>
+              <b>当前门槛内没有大单成交</b>
+              <span>可切换较低门槛，或查看更长时间的数据。</span>
+            </div>
+          </div>
+          <div class="table-foot">
+            <span id="otcFillFoot">—</span>
+            <span class="foot-hint">方向按吃单方 Taker 展示；Maker 是其对手盘。卖家支付 0.30% 通道费。</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-protocol" aria-labelledby="protocolTitle">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow"><i></i> PROTOCOL & CONTRACTS</div>
+            <h1 id="protocolTitle">协议的钱，和散户的钱，分开放。</h1>
+            <p>
+              金库、国库、流动性池、Gauge、锁仓合约和管理员关联地址不进入外部大户榜。
+              它们的余额也很大，但通常不是可随时砸盘的“流通筹码”。
+            </p>
+          </div>
+          <div class="rule-card protocol-rule">
+            <span>为什么不混在一起</span>
+            <p>协议地址的转账可能是激励发放、解锁、做市或内部划转。若当成大户卖出，会严重误判市场抛压。</p>
+          </div>
+        </div>
+        <div class="stat-strip" id="protocolStats"></div>
+        <div class="panel table-panel">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow muted">EXCLUDED FROM WHALE RANKING</div>
+              <h2>协议 / 合约 / 流动性池持仓</h2>
+              <p>持仓余额来自同一份链上快照；标签来自 AWAKE HELIX 官方地址簿、OTC 合约与 RocketSwap 池地址。</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table protocol-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>地址 / 名称</th>
+                  <th>类型</th>
+                  <th class="right">AiLGNS 余额</th>
+                  <th class="right">约合 DAI</th>
+                  <th class="right">占总供应</th>
+                  <th>地址</th>
+                </tr>
+              </thead>
+              <tbody id="protocolBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <span class="footer-brand">WHALE RADAR</span>
+        <span>只读链上监测 · 不连接钱包 · 不执行交易</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://awakehelix.io" target="_blank" rel="noreferrer">AWAKE HELIX ↗</a>
+        <a href="https://otc.ailgns.io" target="_blank" rel="noreferrer">AiLGNS OTC ↗</a>
+        <a href="https://browser.anubispace.org/address/0x256EdB652db43E721EC6A12B6b51b6967D3bb8cB" target="_blank" rel="noreferrer">Blockscout ↗</a>
+      </div>
+      <p class="disclaimer">
+        页面展示的是链上余额与交易分类，不构成投资建议。地址标签可能不完整；转账不等于卖出，OTC 换手也不等于直接砸池子。
+      </p>
+    </footer>
+
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <aside class="drawer" id="addressDrawer" aria-hidden="true" aria-label="地址详情">
+      <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭">×</button>
+      <div id="drawerContent"></div>
+    </aside>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

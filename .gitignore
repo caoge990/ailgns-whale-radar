@@ -1,0 +1,6 @@
+node_modules/
+logs/
+data/*.tmp
+*.log
+data/level-api-sample.json
+data-contracts-reference.json
