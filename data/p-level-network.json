@@ -1,0 +1,260 @@
+{
+  "generatedAt": "2026-12-27T07:47:33.894Z",
+  "officialLevelDataAt": "2026-12-27T07:45:59.121Z",
+  "officialCurrentDay": 91,
+  "officialEvaluationDay": 90,
+  "highLevelMin": 4,
+  "definition": "高等级=官方评估 P4 及以上；伞下=community.team（全部下级）；伞下业绩=官方community.teamActivePower（团队生效算力，DAI，不含个人算力，直接使用官方数值）；伞下P级成员=推荐树中官方已评估 P1+ 地址数（仅覆盖已核验候选集，不是官方全量）。",
+  "sources": [
+    "https://awakehelix.io/api/v1/level",
+    "https://awakehelix.io/api/v1/level/{address}",
+    "https://awakehelix.io/api/v1/community/{address}",
+    "第三方候选地址发现：https://dixonwei.github.io/ailgns-monitor/p-levels.json（仅用于发现候选地址，等级以官方逐地址结果为准）"
+  ],
+  "coverage": {
+    "officialP1Plus": 557,
+    "verifiedOfficialP1PlusFound": 525,
+    "missingCandidates": 32,
+    "verifiedOfficialHighLevelFound": 6,
+    "officialHighLevelTotal": 6,
+    "completeForHighLevelList": true
+  },
+  "officialDistribution": [
+    {
+      "level": 0,
+      "members": 542592,
+      "sharePct": 99.8974
+    },
+    {
+      "level": 1,
+      "members": 421,
+      "sharePct": 0.0775
+    },
+    {
+      "level": 2,
+      "members": 105,
+      "sharePct": 0.0193
+    },
+    {
+      "level": 3,
+      "members": 25,
+      "sharePct": 0.0046
+    },
+    {
+      "level": 4,
+      "members": 4,
+      "sharePct": 0.0007
+    },
+    {
+      "level": 5,
+      "members": 2,
+      "sharePct": 0.0004
+    },
+    {
+      "level": 6,
+      "members": 0,
+      "sharePct": 0
+    },
+    {
+      "level": 7,
+      "members": 0,
+      "sharePct": 0
+    }
+  ],
+  "officialThresholds": [
+    {
+      "level": 1,
+      "veUsd": "1000",
+      "zoneUsd": "50000",
+      "contains": null
+    },
+    {
+      "level": 2,
+      "veUsd": "3000",
+      "zoneUsd": "150000",
+      "contains": null
+    },
+    {
+      "level": 3,
+      "veUsd": "5000",
+      "zoneUsd": "500000",
+      "contains": null
+    },
+    {
+      "level": 4,
+      "veUsd": "8000",
+      "zoneUsd": "1500000",
+      "contains": null
+    },
+    {
+      "level": 5,
+      "veUsd": "10000",
+      "zoneUsd": "4000000",
+      "contains": null
+    },
+    {
+      "level": 6,
+      "veUsd": "15000",
+      "zoneUsd": null,
+      "contains": 5
+    },
+    {
+      "level": 7,
+      "veUsd": "20000",
+      "zoneUsd": null,
+      "contains": 6
+    }
+  ],
+  "rows": [
+    {
+      "address": "0x4dab456665789de75ecebaaeedddaf796ec870aa",
+      "level": 5,
+      "veUsd": 18203.185387024852,
+      "selfPower": 8016.556172125452,
+      "zones": [
+        16249452.332212832,
+        11186373.958159037,
+        5327137.89257225
+      ],
+      "teamCount": 768961,
+      "directCount": 30,
+      "indirectCount": 768931,
+      "teamActivePower": "96045714.319161577067124616",
+      "teamActivePowerDai": 96045714.31916158,
+      "teamPerformanceDai": 96045714.31916158,
+      "downlinePLevel": {
+        "total": 102,
+        "byLevel": {
+          "1": 79,
+          "2": 20,
+          "3": 2,
+          "4": 1
+        }
+      }
+    },
+    {
+      "address": "0x6b26fa44754ef4927f0b1aec486ea6bea730a48a",
+      "level": 5,
+      "veUsd": 15159.536924892689,
+      "selfPower": 7773.543948893949,
+      "zones": [
+        9886594.009841723,
+        9221831.65832749,
+        7450572.62696753
+      ],
+      "teamCount": 267356,
+      "directCount": 27,
+      "indirectCount": 267329,
+      "teamActivePower": "75752036.134496598932666902",
+      "teamActivePowerDai": 75752036.1344966,
+      "teamPerformanceDai": 75752036.1344966,
+      "downlinePLevel": {
+        "total": 98,
+        "byLevel": {
+          "1": 72,
+          "2": 20,
+          "3": 6
+        }
+      }
+    },
+    {
+      "address": "0xfe16fcdaee455c94c6602d1c4119f968b1796704",
+      "level": 4,
+      "veUsd": 12534.5608867235,
+      "selfPower": 15590.656307194304,
+      "zones": [
+        26566771.83908564,
+        7554951.864573559,
+        3056212.3556495234
+      ],
+      "teamCount": 479314,
+      "directCount": 25,
+      "indirectCount": 479289,
+      "teamActivePower": "106685766.888679650589714342",
+      "teamActivePowerDai": 106685766.88867965,
+      "teamPerformanceDai": 106685766.88867965,
+      "downlinePLevel": {
+        "total": 131,
+        "byLevel": {
+          "1": 95,
+          "2": 26,
+          "3": 9,
+          "5": 1
+        }
+      }
+    },
+    {
+      "address": "0xff77a185b1ed8e6c35898d9ec6f2a7e5850c5aa1",
+      "level": 4,
+      "veUsd": 11195.083043953016,
+      "selfPower": 8084.140846132755,
+      "zones": [
+        4685578.593007066,
+        3343468.989149594,
+        1617318.3759659973
+      ],
+      "teamCount": 139354,
+      "directCount": 19,
+      "indirectCount": 139335,
+      "teamActivePower": "28820183.679696779048962840",
+      "teamActivePowerDai": 28820183.67969678,
+      "teamPerformanceDai": 28820183.67969678,
+      "downlinePLevel": {
+        "total": 37,
+        "byLevel": {
+          "1": 30,
+          "2": 6,
+          "3": 1
+        }
+      }
+    },
+    {
+      "address": "0xad4304f66791c820745ef3a3b3af7b6f0bda2e31",
+      "level": 4,
+      "veUsd": 9063.946474022552,
+      "selfPower": 4677.196892158291,
+      "zones": [
+        4813512.467850812,
+        2283813.1763666417,
+        1990128.8805705414
+      ],
+      "teamCount": 88292,
+      "directCount": 26,
+      "indirectCount": 88266,
+      "teamActivePower": "27369335.077618918955367886",
+      "teamActivePowerDai": 27369335.07761892,
+      "teamPerformanceDai": 27369335.07761892,
+      "downlinePLevel": {
+        "total": 37,
+        "byLevel": {
+          "1": 30,
+          "2": 7
+        }
+      }
+    },
+    {
+      "address": "0x1cd64526065ea1badd914071b0a02440ecda2e3f",
+      "level": 4,
+      "veUsd": 8923.218636755422,
+      "selfPower": 166.73725554897774,
+      "zones": [
+        2671365.8301056456,
+        2114459.513026668,
+        2094037.977406816
+      ],
+      "teamCount": 136968,
+      "directCount": 22,
+      "indirectCount": 136946,
+      "teamActivePower": "19671427.015380786942640410",
+      "teamActivePowerDai": 19671427.01538079,
+      "teamPerformanceDai": 19671427.01538079,
+      "downlinePLevel": {
+        "total": 25,
+        "byLevel": {
+          "1": 19,
+          "2": 6
+        }
+      }
+    }
+  ]
+}

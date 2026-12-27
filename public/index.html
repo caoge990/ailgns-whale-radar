@@ -11,6 +11,7 @@
     <title>AiLGNS 大户雷达 · Whale Radar</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./tech.css" />
   </head>
   <body>
     <div class="ambient ambient-a"></div>
@@ -56,12 +57,42 @@
 
     <main class="shell">
       <section class="tab-panel is-active" id="tab-flow" aria-labelledby="flowTitle">
+        <section class="power-banner" id="powerBanner" aria-label="用 DAI 购买算力倒计时">
+          <div class="power-circuit" aria-hidden="true"></div>
+          <div class="power-lead">
+            <div class="power-tag"><i></i><span>HELIX POWER <b>/</b> DAI 申购终端</span><em id="powerStateTag">读取额度中</em></div>
+            <div class="power-title-row">
+              <h2>用 DAI 买算力，<span>下一轮倒计时</span></h2>
+              <p>每日 <b>00:00</b> 重置额度 · <b>12:00</b> 加开 1,000,000 DAI <i>UTC+8</i></p>
+            </div>
+            <div class="power-chips">
+              <span class="power-chip" id="powerRemaining">当前剩余额度读取中</span>
+              <span class="power-chip" id="powerRate">1 DAI → 2.5 算力</span>
+              <span class="power-chip ghost" id="powerDataAge">数据同步中</span>
+            </div>
+          </div>
+          <div class="power-clock" aria-live="off">
+            <div class="clock-cap"><span id="powerCountdownLabel">下一轮 · 00:00 额度重置</span><i>UTC+8</i></div>
+            <div class="countdown" id="powerCountdown">
+              <span class="cd-cell"><b id="cdHours">00</b><small>HRS</small></span><i>:</i>
+              <span class="cd-cell"><b id="cdMinutes">00</b><small>MIN</small></span><i>:</i>
+              <span class="cd-cell"><b id="cdSeconds">00</b><small>SEC</small></span>
+            </div>
+            <div class="power-progress">
+              <div class="power-progress-top"><span>今日已存入 <b id="powerToday">—</b> DAI</span><span>当日上限 <b id="powerCap">—</b> DAI</span></div>
+              <div class="progress-track"><div id="powerProgressFill"></div></div>
+            </div>
+          </div>
+          <div class="power-warning hidden" id="powerWarning" role="status"></div>
+          <div class="power-metrics" id="powerMetrics" aria-label="今日 DAI 抢算力数据"></div>
+        </section>
+
         <div class="hero">
           <div class="hero-copy">
             <div class="eyebrow"><i></i> LIVE ON-CHAIN FLOW INTELLIGENCE</div>
             <h1 id="flowTitle">钱往哪走，<br /><span>比谁喊单更诚实。</span></h1>
             <p class="hero-sub">
-              盯住 Anubis 链上的 AiLGNS 大户钱包。把 DEX 买入、卖到池子、OTC 换手和普通转账分开看，
+              盯住 Anubis 链上的 AiLGNS 大户钱包。把 DEX 直接买入、涡轮代买、卖到池子、OTC 换手和普通转账分开看，
               先看资金动向，再决定要不要跟。
             </p>
             <div class="hero-meta">
@@ -232,7 +263,7 @@
                   <th class="right">约合 DAI</th>
                   <th class="right">占总供应</th>
                   <th class="right">24h 净流向</th>
-                  <th class="right">DEX 买 / 卖</th>
+                  <th class="right">DEX 直接买 / 卖</th>
                   <th class="right">动作数</th>
                   <th class="right">P 等级</th>
                 </tr>
@@ -253,8 +284,8 @@
             <div class="eyebrow"><i></i> OTC / P2P DESK</div>
             <h1 id="otcTitle">场外大单，单独盯。</h1>
             <p>
-              链上直接读取 AiLGNS/DAI 场外合约的实时挂单、成交与报价。OTC 更像“换手”，不等于卖进 DEX 池，
-              所以它在流向里单独标记。
+              本页实时挂单、成交与报价来自 <b>otc.ailgns.io</b> 的 AiLGNS_DAI_OTC 合约。OTC 更像“换手”，不等于卖进 DEX 池，
+              所以它在流向里单独标记；资金流水另外识别 ailgns.dev OTC Escrow 的成交和托管挂单，两个场所分开标注。
             </p>
             <div class="heading-actions">
               <a class="cta-link" href="https://otc.ailgns.io" target="_blank" rel="noreferrer">打开 otc.ailgns.io <span>↗</span></a>
@@ -275,8 +306,8 @@
             <div class="panel-head">
               <div>
                 <div class="eyebrow muted">LIVE ORDER BOOK</div>
-                <h2>当前挂单 <span class="soft-badge">未成交 · 仍在挂</span></h2>
-                <p>大额买单是真金白银托管 DAI；卖单可能托管 AiLGNS 或仅授权，合约会标注 escrow 状态。</p>
+                <h2>当前挂单 <span class="soft-badge">仍有剩余 · 在挂</span></h2>
+                <p>表中数量是当前剩余量，部分订单可能已成交一部分。买单以 DAI 托管，数量按 DAI 余额 ÷ 挂单价换算为 AiLGNS；授权卖单可能因余额或授权变化而暂时无法成交。</p>
               </div>
               <div class="segmented small-seg" id="orderSideSwitch">
                 <button class="is-active" data-side="all" type="button">全部</button>
@@ -291,7 +322,7 @@
                   <tr>
                     <th>方向</th>
                     <th class="right">挂单价 DAI</th>
-                    <th class="right">AiLGNS 数量</th>
+                    <th class="right">剩余 AiLGNS</th>
                     <th class="right">订单名义值</th>
                     <th>Maker</th>
                     <th>托管</th>
@@ -354,7 +385,7 @@
             <div class="empty-state hidden" id="otcFillEmpty">
               <div class="empty-icon">∅</div>
               <b>当前门槛内没有大单成交</b>
-              <span>可切换较低门槛，或查看更长时间的数据。</span>
+                <span>可切换较低门槛查看今日全部成交。</span>
             </div>
           </div>
           <div class="table-foot">
@@ -432,6 +463,39 @@
           </div>
           <div id="levelsOverview"></div>
         </div>
+
+        <div class="panel level-search-panel">
+          <div class="level-search-copy">
+            <div class="eyebrow muted">ADDRESS INTELLIGENCE / 地址查询</div>
+            <h2>查一个地址的 P 等级、伞下网络与升级差额</h2>
+            <p>输入任意 EVM 地址。等级与三区业绩取官方 <span class="mono">level</span> 接口，直推、团队人数与团队生效算力取官方 <span class="mono">community</span> 接口；数据实时查询，只读公开信息。</p>
+          </div>
+          <form class="level-search-form" id="levelSearchForm" autocomplete="off">
+            <div class="level-search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+              <input id="levelSearchInput" type="text" spellcheck="false" placeholder="输入钱包地址 0x…" aria-label="输入要查询 P 等级的钱包地址" />
+              <button id="levelSearchBtn" type="submit"><span>查询地址</span><b>→</b></button>
+            </div>
+            <div class="level-search-samples"><span>示例</span><button type="button" data-level-query="0x4dab456665789de75ecebaaeedddaf796ec870aa">P5 地址</button><button type="button" data-level-query="0xce359f53b204e1b82b11eb5a6636dbb11fbcf543">P2 大户</button><button type="button" data-level-query="0xdeb3bc191f653579497ef45d58458436baee9054">P0 地址</button></div>
+          </form>
+          <div id="levelSearchResult" class="level-search-result" aria-live="polite">
+            <div class="level-search-empty"><span>⌕</span><p>输入钱包地址，查看<strong>伞下总人数、直推 / 间推、伞下业绩、三区业绩和距下一等级还差多少</strong>。</p></div>
+          </div>
+        </div>
+
+        <div class="panel p-leaders-panel">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow muted">HIGH-LEVEL LEADERS / 高等级伞下网络</div>
+              <h2>P4+ 高等级地址 · 伞下业绩与 P 级成员</h2>
+              <p>高等级定义为官方评估 <b>P4 及以上</b>。伞下人数取官方 <span class="mono">community.team</span>，间推 = 团队 − 直推；伞下业绩直接取官方 <span class="mono">teamActivePower</span>（团队生效算力 DAI，不含个人算力，与官方 App 口径一致；不是用 1 DAI→2.5 算力的兑换率去除）；伞下 P 级成员是推荐树中经官方逐地址等级核验的 P1+ 地址数（见下方覆盖说明）。</p>
+            </div>
+            <span class="mini-tag" id="leadersMeta">加载中…</span>
+          </div>
+          <div id="pLeadersBody" class="table-wrap"></div>
+          <div class="p-leaders-note" id="pLeadersNote"></div>
+        </div>
+
         <div class="levels-lower">
           <div class="panel level-note-panel">
             <div class="eyebrow muted">HOW TO READ</div>

@@ -53,8 +53,12 @@ async function readChain(provider, blockTag) {
       if (page.length === 0) break;
     }
     return all.map((o) => {
-      const amountAi = numberFrom(o.remaining);
       const priceDai = numberFrom(o.price1e18);
+      const remainingRaw = numberFrom(o.remaining);
+      // Verified source: Order.remaining is denominated in the maker's escrowed asset:
+      // buy orders = DAI, sell orders = AiLGNS. Do not treat buy remaining as Ai size.
+      const amountAi = o.isBuy ? (priceDai > 0 ? remainingRaw / priceDai : 0) : remainingRaw;
+      const notionalDai = o.isBuy ? remainingRaw : remainingRaw * priceDai;
       return {
         id: o.id.toString(),
         side: o.isBuy ? "buy" : "sell",
@@ -63,16 +67,36 @@ async function readChain(provider, blockTag) {
         escrowed: Boolean(o.escrowed),
         amountAi,
         priceDai,
-        notionalDai: amountAi * priceDai,
+        notionalDai,
+        remainingAmount: remainingRaw,
+        remainingUnit: o.isBuy ? "DAI" : "AiLGNS",
         createdAt: new Date(Number(o.createdAt) * 1000).toISOString(),
         expiry: new Date(Number(o.expiry) * 1000).toISOString(),
         createdAtUnix: Number(o.createdAt),
         expiryUnix: Number(o.expiry),
-        isBig: amountAi * priceDai >= CFG.THRESHOLDS.otcBigOrderDai,
+        isBig: notionalDai >= CFG.THRESHOLDS.otcBigOrderDai,
       };
     });
   };
   const [buyOrders, sellOrders] = await Promise.all([getOrders(true), getOrders(false)]);
+  // Authorized (non-escrowed) sell orders are only real depth while the maker still has enough
+  // AiLGNS balance + allowance. Buy orders and escrowed sell orders are always solvent by contract.
+  const allOrders = [...buyOrders, ...sellOrders];
+  let solvent = { solvent: [], available: [], fillable: [] };
+  try {
+    solvent = await c.checkSolvency(allOrders.map((o) => BigInt(o.id)), { blockTag });
+  } catch {}
+  allOrders.forEach((o, i) => {
+    const ok = solvent.solvent?.[i] == null ? true : Boolean(solvent.solvent[i]);
+    const fillableRaw = solvent.fillable?.[i] == null ? o.remainingRaw : numberFrom(solvent.fillable[i]);
+    o.solvent = ok;
+    o.availableAmount = solvent.available?.[i] == null ? o.remainingRaw : numberFrom(solvent.available[i]);
+    o.fillableRaw = fillableRaw;
+    o.fillableAi = o.side === "buy" ? (o.priceDai > 0 ? fillableRaw / o.priceDai : 0) : fillableRaw;
+    o.fillableDai = o.side === "buy" ? fillableRaw : fillableRaw * o.priceDai;
+    o.fillablePct = o.amountAi > 0 ? Math.max(0, Math.min(100, (o.fillableAi / o.amountAi) * 100)) : 0;
+    o.isBigFillable = o.fillableDai >= CFG.THRESHOLDS.otcBigOrderDai;
+  });
   return {
     priceBand: {
       floorDai: numberFrom(priceBand.priceFloor),
@@ -242,6 +266,11 @@ async function collectOtc(provider) {
       buyNotionalDai: sum(chain.buyOrders, "notionalDai"),
       sellDepthAi: sum(chain.sellOrders, "amountAi"),
       sellNotionalDai: sum(chain.sellOrders, "notionalDai"),
+      sellFillableAi: sum(chain.sellOrders, "fillableAi"),
+      sellFillableNotionalDai: sum(chain.sellOrders, "fillableDai"),
+      buyFillableAi: sum(chain.buyOrders, "fillableAi"),
+      insolventSellOrders: chain.sellOrders.filter((o) => !o.solvent).length,
+      bigFillableOrders: allOrders.filter((o) => o.isBigFillable).length,
       bigOpenOrders: allOrders.filter((o) => o.isBig).length,
       fills24h: fills.length,
       fillsVolumeAi24h: sum(fills, "amountAi"),

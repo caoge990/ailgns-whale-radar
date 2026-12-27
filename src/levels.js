@@ -381,6 +381,7 @@ async function collectLevelsLocked(addresses) {
   let overviewStale = false;
   let overviewFallback = false;
   let overviewError = null;
+  let overviewFetchedAt = null;
   let rawOverview;
 
   const cachedOverviewIsFresh =
@@ -388,11 +389,13 @@ async function collectLevelsLocked(addresses) {
   if (cachedOverviewIsFresh) {
     rawOverview = cache.overview.data;
     overviewFromCache = true;
+    overviewFetchedAt = cache.overview.fetchedAt;
   } else {
     try {
       const payload = normalizeOverviewPayload(await fetchJson(LEVEL_ENDPOINT));
       rawOverview = payload;
-      cache.overview = { fetchedAt: new Date().toISOString(), data: payload };
+      overviewFetchedAt = new Date().toISOString();
+      cache.overview = { fetchedAt: overviewFetchedAt, data: payload };
       cacheDirty = true;
       overviewFetched = true;
     } catch (error) {
@@ -408,6 +411,7 @@ async function collectLevelsLocked(addresses) {
       overviewStale = true;
       overviewFallback = true;
       overviewError = errorMessage(error);
+      overviewFetchedAt = cache.overview.fetchedAt;
     }
   }
   const overview = buildOverview(rawOverview);
@@ -416,10 +420,13 @@ async function collectLevelsLocked(addresses) {
   const pending = [];
   let cachedAddresses = 0;
   let fetchedAddresses = 0;
+  const addressFetchedAt = {};
+  const staleAddresses = [];
   for (const address of addresses) {
     const entry = cache.addresses[address];
     if (entry && isFresh(entry.fetchedAt, nowMs, ttlMs)) {
       results.set(address, entry.data);
+      addressFetchedAt[address] = entry.fetchedAt;
       cachedAddresses++;
     } else {
       pending.push(address);
@@ -445,12 +452,24 @@ async function collectLevelsLocked(addresses) {
   const errors = [];
   for (const outcome of outcomes) {
     if ("error" in outcome) {
-      results.set(outcome.address, null);
-      errors.push({ address: outcome.address, error: outcome.error });
+      const stale = cache.addresses[outcome.address];
+      if (stale && stale.data) {
+        // Prefer the last official value over silently turning a previously evaluated wallet
+        // into "not evaluated". The age and error are reported explicitly.
+        results.set(outcome.address, stale.data);
+        addressFetchedAt[outcome.address] = stale.fetchedAt;
+        staleAddresses.push(outcome.address);
+        errors.push({ address: outcome.address, error: outcome.error, stale: true, cachedAt: stale.fetchedAt });
+      } else {
+        results.set(outcome.address, null);
+        errors.push({ address: outcome.address, error: outcome.error });
+      }
     } else {
       results.set(outcome.address, outcome.record);
+      const fetchedAt = new Date().toISOString();
+      addressFetchedAt[outcome.address] = fetchedAt;
       cache.addresses[outcome.address] = {
-        fetchedAt: new Date().toISOString(),
+        fetchedAt,
         data: outcome.record,
       };
       fetchedAddresses++;
@@ -493,6 +512,10 @@ async function collectLevelsLocked(addresses) {
       overviewFallback,
       overviewError,
       failedAddresses: errors.length,
+      unavailableAddresses: addresses.filter((a) => results.get(a) === null).length,
+      staleAddresses,
+      overviewFetchedAt,
+      addressFetchedAt,
       cacheReadError: cacheResult.error,
       cacheWriteError,
     },

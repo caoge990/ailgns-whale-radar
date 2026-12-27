@@ -4,4 +4,7 @@ dist/
 data/*.tmp
 *.log
 data/level-api-sample.json
+data/p-level-leaders.json
+data/p-level-referrers.json
+data/flow-cache.json
 data-contracts-reference.json

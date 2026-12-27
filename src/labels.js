@@ -66,6 +66,7 @@ function buildLabelBook(protocolContracts) {
     add(address, p.label, "pool", { poolKey: p.key });
   }
   add(CFG.OTC, "AiLGNS/DAI OTC 场外合约", "protocol", { code: true });
+  add(CFG.OTC_DEV_ESCROW, "ailgns.dev OTC Escrow 场外托管", "protocol", { code: true });
   add(CFG.ROUTER_ROCKET, "RocketSwap Router", "protocol");
   add(CFG.ROUTER_HELIX, "Helix Router", "protocol");
   // 先前通过链上 owner() 确认的协议管理关联 EOA。
@@ -75,9 +76,9 @@ function buildLabelBook(protocolContracts) {
   // 非协议但链上已知的角色标签，仍计入外部大户。
   labels.set("0xe98f3366ac45a799531e5e779079b364fabccc00", {
     address: "0xE98f3366aC45a799531e5E779079b364fABCcC00",
-    name: "FEE_EXEMPT 免手续费地址",
+    name: "Token Operator · 免手续费",
     kind: "external",
-    badge: "免手续费 / 活跃买方",
+    badge: "官方 Token Operator / 活跃买入",
   });
   return labels;
 }

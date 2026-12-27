@@ -34,7 +34,9 @@ module.exports = {
     eventAi: 100,
     notableTradeAi: 5, // 全市场活跃成交样本线；触发监测线仍为 eventAi
     topExternal: 50,
-    otcBigOrderDai: 10000,
+    // Verified source: buy-order remaining is DAI, so real live orders are much smaller than
+    // first estimated. Largest order around 2.5k DAI; use 1k as the default visible big-order line.
+    otcBigOrderDai: 1000,
     // 近 24h OTC 成交的最大一笔约 5,000 DAI；默认用 1,000 DAI 作为可查看的大单线，页面可切换。
     otcBigFillDai: 1000,
   },
@@ -43,6 +45,9 @@ module.exports = {
   USDT: "0xDfb6a28BC6DC51fed17c27C880F2c66cDd040A3e",
   LGNS: "0x4D1D808a081FdAc440703b3765FC61f8028C06B8",
   OTC: "0x36E54093f671e906bad7Eff534A1A1283cC05a10",
+  // Second OTC venue: ailgns.dev AiLGNS OTC escrow (verified source AilgnsOtcEscrow.sol).
+  // Unlike the official book above, makers escrow tokens in this contract; fills pay a 1% fee.
+  OTC_DEV_ESCROW: "0x4e730BE6d46bE71223Ded5A32Dc45799f6D4bc15",
   POOLS: {
     "0x0a1cce65d995c6c5100e6f5ba3c388ef34cecaf0": {
       key: "AILGNS_DAI",
@@ -93,6 +98,10 @@ module.exports = {
   ROUTER_ROCKET: "0x3e412e02b6157fbe80b6c6697f3ce1142e629019",
   ROUTER_HELIX: "0x0527935979d10685b8571fa02a8dedbd6f3024e3",
   GAUGE_MANAGER: "0x5ddc8a13eabda89593beb885ab8b2afda26a3587",
+  // Turbine (activation contract): ordinary wallets call activate(...) with DAI;
+  // the contract itself buys AiLGNS from the main pool, so the end wallet is not
+  // a direct pool buyer even though it receives AiLGNS in the same receipt.
+  TURBINE: "0xE884A336550a4482Ca6A17A3F93aa30Ed4eD9BaD",
   // 已在之前核查中确认与协议管理相关的普通地址，不计入“外部大户”。
   PROTOCOL_ADDRESSES: {
     "0x1b10cc904aae3e39302dcb0c611d7b34bc955678":

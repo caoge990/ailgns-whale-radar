@@ -18,7 +18,7 @@ fs.mkdirSync(dist, { recursive: true });
 fs.cpSync(publicDir, dist, { recursive: true });
 fs.mkdirSync(path.join(dist, "data"), { recursive: true });
 
-const files = ["snapshot.json", "otc.json"];
+const files = ["snapshot.json", "otc.json", "p-level-network.json"];
 for (const name of files) {
   const source = path.join(dataDir, name);
   if (!fs.existsSync(source)) throw new Error(`Missing data file for Pages build: ${source}`);
