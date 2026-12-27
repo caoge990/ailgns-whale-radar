@@ -39,6 +39,7 @@
         <button class="tab-link" data-tab="whales" type="button"><span>02</span>大户榜</button>
         <button class="tab-link" data-tab="otc" type="button"><span>03</span>OTC 大单</button>
         <button class="tab-link" data-tab="protocol" type="button"><span>04</span>协议地址</button>
+        <button class="tab-link" data-tab="levels" type="button"><span>05</span>P 等级总览</button>
       </nav>
 
       <div class="top-actions">
@@ -233,6 +234,7 @@
                   <th class="right">24h 净流向</th>
                   <th class="right">DEX 买 / 卖</th>
                   <th class="right">动作数</th>
+                  <th class="right">P 等级</th>
                 </tr>
               </thead>
               <tbody id="whaleBody"></tbody>
@@ -401,6 +403,46 @@
               </thead>
               <tbody id="protocolBody"></tbody>
             </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-levels" aria-labelledby="levelsTitle">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow"><i></i> NETWORK P-LEVEL MAP</div>
+            <h1 id="levelsTitle">全网 P 等级，一屏看人数。</h1>
+            <p>
+              官方按 veAiLGNS 美元价值、伞下区业绩等条件给地址评定 P 等级（P0～P7）。这里是<strong>全链已评估地址</strong>的人数分布，
+              并与外部大户榜同步展示每个钱包的官方 P 等级。P 等级不是按 AiLGNS 持仓量排名。
+            </p>
+          </div>
+          <div class="rule-card protocol-rule">
+            <span>读数提示</span>
+            <p><b>P0</b> 是已评估但未达到 P1，不是“未评估”。没有评估快照的地址单独显示为「未评估」，不强行算成 P0。</p>
+          </div>
+        </div>
+        <div class="panel levels-panel">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow muted">OFFICIAL LEVEL DISTRIBUTION</div>
+              <h2>P 等级人数总览 <span class="soft-badge">官方 level API · 随采集定时更新</span></h2>
+              <p>一次官方评估覆盖全网所有已评估地址，不只是 AiLGNS 持有人。下方 P1～P7 的柱长以 P1+ 内部最大值归一，便于看清人数结构。</p>
+            </div>
+          </div>
+          <div id="levelsOverview"></div>
+        </div>
+        <div class="levels-lower">
+          <div class="panel level-note-panel">
+            <div class="eyebrow muted">HOW TO READ</div>
+            <h3>P 等级 ≠ 持币大户等级</h3>
+            <p>大户榜回答“谁手里 AiLGNS 多”；P 等级回答“这个地址在官方 Power / 伞下区体系里达到了哪一级别”。两者没有一一对应关系：有的 AiLGNS 大户没有参与 ve 锁仓或推荐体系，官方评估可能是 P0 或未评估。</p>
+            <p>所以大户榜同时保留两个维度：<b>持币层级</b>看筹码，<b>P 等级</b>看生态身份。不要用 P 等级替代持仓量，也不要用持仓量推断 P 等级。</p>
+          </div>
+          <div class="panel level-sync-panel">
+            <div class="eyebrow muted">SYNC STATUS</div>
+            <h3>定时更新</h3>
+            <div id="levelsSync"></div>
           </div>
         </div>
       </section>

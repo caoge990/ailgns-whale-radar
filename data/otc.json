@@ -1,28 +1,28 @@
 {
   "meta": {
-    "generatedAt": "2026-12-27T04:39:48.377Z",
-    "blockNumber": 22719376,
-    "blockTimestamp": "2026-12-27T04:39:37.000Z",
+    "generatedAt": "2026-12-27T04:48:30.363Z",
+    "blockNumber": 22719894,
+    "blockTimestamp": "2026-12-27T04:48:16.000Z",
     "windowHours": 24,
     "pagesScanned": 9,
-    "collectMs": 9730,
+    "collectMs": 11610,
     "orderLookupFailed": 0,
     "source": "AiLGNS_DAI_OTC 0x36E54093f671e906bad7Eff534A1A1283cC05a10（Blockscout 已验证源码/ABI）",
     "otcFeeBps": 30
   },
   "market": {
-    "floorDai": 847.4009052494814,
-    "ceilDai": 1883.1131227766255,
-    "spotDai": 941.5565613883127,
-    "reserveAi": 44974.81666247861,
-    "reserveDai": 42346333.72579315,
+    "floorDai": 847.4023718015483,
+    "ceilDai": 1883.1163817812183,
+    "spotDai": 941.5581908906091,
+    "reserveAi": 44974.811034026556,
+    "reserveDai": 42346401.71284505,
     "bestBid": 909.29,
     "bestAsk": 911.64,
     "mid": 910.4649999999999,
     "spreadDai": 2.3500000000000227,
     "spreadPct": 0.2581098669361286,
     "weightedBid": 909.0143017583714,
-    "weightedAsk": 915.7405086241317,
+    "weightedAsk": 915.8532826965858,
     "buyDisabled": true,
     "tokenSellFeeBps": 300,
     "gateStatus": {
@@ -37,19 +37,19 @@
     "cumulativeMatchedVolumeDai": 3132631.3564074584
   },
   "stats": {
-    "liveOrders": 38,
+    "liveOrders": 36,
     "buyOrderCount": 4,
-    "sellOrderCount": 34,
+    "sellOrderCount": 32,
     "buyDepthAi": 4001.113657757407,
     "buyNotionalDai": 3637069.537862233,
-    "sellDepthAi": 26.074845742357148,
-    "sellNotionalDai": 23877.79250240191,
+    "sellDepthAi": 25.058665057531844,
+    "sellNotionalDai": 22950.060652934768,
     "bigOpenOrders": 4,
     "fills24h": 176,
     "fillsVolumeAi24h": 73.97961628612184,
     "fillsVolumeDai24h": 67361.80793525164,
-    "bigFillsCount": 0,
-    "bigFillsDai": 0
+    "bigFillsCount": 17,
+    "bigFillsDai": 33918.26160704742
   },
   "orders": [
     {
@@ -290,21 +290,6 @@
       "expiry": "2026-12-27T07:49:17.000Z",
       "createdAtUnix": 1798343377,
       "expiryUnix": 1798357757,
-      "isBig": false
-    },
-    {
-      "id": "12643",
-      "side": "sell",
-      "maker": "0xDecbb26B4A808172E066c3fEd46F994C02E8B3d9",
-      "makerShort": "0xDecb…B3d9",
-      "escrowed": false,
-      "amountAi": 1,
-      "priceDai": 912.5,
-      "notionalDai": 912.5,
-      "createdAt": "2026-12-27T03:57:10.000Z",
-      "expiry": "2026-12-28T03:56:00.000Z",
-      "createdAtUnix": 1798343830,
-      "expiryUnix": 1798430160,
       "isBig": false
     },
     {
@@ -606,21 +591,6 @@
       "createdAtUnix": 1798261711,
       "expiryUnix": 1798347973,
       "isBig": false
-    },
-    {
-      "id": "12521",
-      "side": "sell",
-      "maker": "0xfD5b966F7C3A0282B14233d3691ffBFB92994eAc",
-      "makerShort": "0xfD5b…4eAc",
-      "escrowed": false,
-      "amountAi": 0.016180684825297487,
-      "priceDai": 941.36,
-      "notionalDai": 15.231849467142043,
-      "createdAt": "2026-12-26T04:45:37.000Z",
-      "expiry": "2026-12-27T04:44:20.000Z",
-      "createdAtUnix": 1798260337,
-      "expiryUnix": 1798346660,
-      "isBig": false
     }
   ],
   "fills": [
@@ -660,7 +630,7 @@
       "escrowed": false,
       "priceDai": 911.64,
       "daiPerAiField": 911.64,
-      "isBig": false
+      "isBig": true
     },
     {
       "id": "12545",
@@ -679,7 +649,7 @@
       "escrowed": false,
       "priceDai": 913.2900000000002,
       "daiPerAiField": 913.29,
-      "isBig": false
+      "isBig": true
     },
     {
       "id": "12648",
@@ -717,7 +687,7 @@
       "escrowed": false,
       "priceDai": 910.7099999999999,
       "daiPerAiField": 910.71,
-      "isBig": false
+      "isBig": true
     },
     {
       "id": "12644",
@@ -1230,7 +1200,7 @@
       "escrowed": false,
       "priceDai": 913.49,
       "daiPerAiField": 913.49,
-      "isBig": false
+      "isBig": true
     },
     {
       "id": "12611",
@@ -1287,7 +1257,7 @@
       "escrowed": false,
       "priceDai": 913.2900000000001,
       "daiPerAiField": 913.29,
-      "isBig": false
+      "isBig": true
     },
     {
       "id": "12612",
@@ -1420,7 +1390,7 @@
       "escrowed": true,
       "priceDai": 909.75,
       "daiPerAiField": 909.75,
-      "isBig": false
+      "isBig": true
     },
     {
       "id": "12619",
@@ -2446,7 +2416,7 @@
       "escrowed": true,
       "priceDai": 908.06,
       "daiPerAiField": 908.06,
-      "isBig": false
+      "isBig": true
     },
     {
       "id": "12585",
@@ -2465,7 +2435,7 @@
       "escrowed": true,
       "priceDai": 908.07,
       "daiPerAiField": 908.07,
-      "isBig": false
+      "isBig": true
     },
     {
       "id": "12511",
@@ -2484,7 +2454,7 @@
       "escrowed": false,
       "priceDai": 916.68,
       "daiPerAiField": 916.68,
-      "isBig": false
+      "isBig": true
     },
     {
       "id": "12584",
@@ -2541,7 +2511,7 @@
       "escrowed": true,
       "priceDai": 907.71,
       "daiPerAiField": 907.71,
-      "isBig": false
+      "isBig": true
     },
     {
       "id": "12581",
@@ -2560,7 +2530,7 @@
       "escrowed": true,
       "priceDai": 907.18,
       "daiPerAiField": 907.18,
-      "isBig": false
+      "isBig": true
     },
     {
       "id": "12545",
@@ -2579,7 +2549,7 @@
       "escrowed": false,
       "priceDai": 913.29,
       "daiPerAiField": 913.29,
-      "isBig": false
+      "isBig": true
     },
     {
       "id": "12573",
@@ -2617,7 +2587,7 @@
       "escrowed": true,
       "priceDai": 908.01,
       "daiPerAiField": 908.01,
-      "isBig": false
+      "isBig": true
     },
     {
       "id": "12577",
@@ -3016,7 +2986,7 @@
       "escrowed": false,
       "priceDai": 913.26,
       "daiPerAiField": 913.26,
-      "isBig": false
+      "isBig": true
     },
     {
       "id": "12552",
@@ -3415,7 +3385,7 @@
       "escrowed": true,
       "priceDai": 907.58,
       "daiPerAiField": 907.58,
-      "isBig": false
+      "isBig": true
     },
     {
       "id": "12537",
@@ -3719,7 +3689,7 @@
       "escrowed": true,
       "priceDai": 907.87,
       "daiPerAiField": 907.87,
-      "isBig": false
+      "isBig": true
     },
     {
       "id": "12531",
@@ -3795,7 +3765,7 @@
       "escrowed": true,
       "priceDai": 907.83,
       "daiPerAiField": 907.83,
-      "isBig": false
+      "isBig": true
     },
     {
       "id": "12508",
@@ -3970,6 +3940,7 @@
     }
   ],
   "thresholds": {
-    "otcBigDai": 10000
+    "otcBigOrderDai": 10000,
+    "otcBigFillDai": 1000
   }
 }

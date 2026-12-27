@@ -1,14 +1,18 @@
 {
   "name": "ailgns-whale-radar",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "AiLGNS Whale Radar — Anubis on-chain holder and flow intelligence",
+  "main": "src/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node src/server.js",
+    "serve": "node src/server.js",
+    "collect": "node src/collector.js",
+    "otc": "node src/otc.js"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "private": true,
+  "license": "UNLICENSED",
   "type": "commonjs",
   "dependencies": {
     "ethers": "^6.17.0"
