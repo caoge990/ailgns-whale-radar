@@ -2,9 +2,9 @@
 
 Anubis 链上 AiLGNS 大户持仓与资金流向监测站。只读公开链上数据，不连接钱包、不需要私钥、不执行交易。
 
-**本地当前预览：科技感亮色版（冰白玻璃 + HUD 青色 + DAI 算力倒计时终端）→ [http://127.0.0.1:8796/](http://127.0.0.1:8796/)**
+**公网在线（科技感亮色版：冰白玻璃 + HUD 青色 + DAI 算力倒计时终端）→ [https://caoge990.github.io/ailgns-whale-radar/](https://caoge990.github.io/ailgns-whale-radar/)**
 
-> 预览阶段：旧的日光版仍挂在 [GitHub Pages](https://caoge990.github.io/ailgns-whale-radar/)，但 GitHub Actions 自动采集部署已暂时停用；科技感亮色版只在本地预览，确认后再推送更新公网。
+> 本地开发预览仍可用：[http://127.0.0.1:8796/](http://127.0.0.1:8796/)。科技感亮色版已于 2026-12-27 推送到 GitHub `main` 并通过 GitHub Actions 成功发布；Actions 已重新启用，继续按约 15 分钟定时采集部署（GitHub 定时任务可能排队延后，页面显示的是实际快照时间）。
 
 > 新 UI 是冷色科技亮色主题：冰白玻璃面板、细网格背景、电光蓝→青色渐变、局部深色 HUD 数字仪表；`public/tech.css` 作为覆盖层保留上方原亮色底稿。主页面抬头新增「用 DAI 买算力」倒计时：读取 ailgns.ai `/api/v1/helix/state` 的今日存入 / 上限 / 剩余额度 / 算力倍率，按北京时间每天 `00:00` 重置、`12:00` 加开 1,000,000 DAI 的规则每秒倒数；**倒计时以 Anubis RPC 最新区块时间校准**后以单调时钟推进，不用访客电脑的系统时间当链上时间。抬头只保留状态与倒计时，不放详情链接卡片。
 >
@@ -117,12 +117,13 @@ Anubis 链上 AiLGNS 大户持仓与资金流向监测站。只读公开链上�
 - **仓库**：[https://github.com/caoge990/ailgns-whale-radar](https://github.com/caoge990/ailgns-whale-radar)
 - `.github/workflows/pages.yml`：push 到 `main`、手动 `workflow_dispatch`、或 GitHub Actions 定时都会触发：采集最新数据 → `npm test` → 构建 `dist/` 静态站点 → 部署 Pages。
 - Actions 定时表达式为 **每 15 分钟**（UTC cron）。GitHub 的 schedule 不保证准点，繁忙时可能延后；页面顶部始终显示真实的「快照于 X 分钟前」，P 等级总览页也会显示 GitHub Actions 定时方式，不假装是实时。
-- Pages 是纯静态：`dist/runtime-config.js` 把前端切到 `static` 模式，读取 `data/snapshot.json` + `data/otc.json`；顶部按钮变为「重新加载最新已发布快照」，不会也不能触发 GitHub Actions。
+- Pages 是纯静态：`dist/runtime-config.js` 把前端切到 `static` 模式，读取 `data/snapshot.json` + `data/otc.json` + `data/p-level-network.json`；单地址查询由浏览器用官方 API 的 CORS 直连。顶部按钮变为「重新加载最新已发布快照」，不会也不能触发 GitHub Actions。
 - 仓库里检入的 `data/*.json` 是当前/种子快照；每次 Actions 发布会把当次新采集的数据打进 Pages artifact，不回写、不污染 git 历史。
 - 本地 `npm start` 仍然是 API 模式：可直接 `POST /api/refresh`，每 180 秒自动采集，功能比静态版多。
 - **部署实测（2026-12-27）**：GitHub Actions [run 52063687354](https://github.com/caoge990/ailgns-whale-radar/actions/runs/52063687354) 的采集、冒烟测试、构建、上传、Pages 部署全部成功；公网 Edge 实测静态数据、P等级、50 行大户榜、抽屉与手机布局无脚本错误、无横向溢出。
+- **科技亮色版部署（2026-12-27 16:24 UTC+8）**：GitHub Actions [run 52080729100](https://github.com/caoge990/ailgns-whale-radar/actions/runs/52080729100) 成功；公网版本已实测新主题、OTC/涡轮拆分、P4+ 名单、地址实时查询（官方CORS）与静态快照。CI 曾因每日摘要的最大存入完整地址解析过窄失败，已修为容错提取 title/href/全局地址并允许仅显示官方短地址。
 
-公网亮色版实拍：[总览](docs/preview/online-flow.png)、[P 等级](docs/preview/online-levels.png)、[手机](docs/preview/online-mobile-flow.png)。
+公网科技亮色版实拍：[发布后总览](docs/preview/public-pages-live.png)。
 
 ## 运行
 
