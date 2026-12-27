@@ -49,9 +49,17 @@ function parsePowerRecap(html) {
   const firstIdx = html.indexOf("第一名");
   if (firstIdx >= 0) {
     // The full address is in the expanded "top depositors" <ol> immediately after the summary line.
-    const nearby = html.slice(firstIdx, firstIdx + 3500);
-    const m = nearby.match(/title="(0x[0-9a-fA-F]{40})"/);
+    // Page markup can vary between renders, so look at a generous window and accept title,
+    // explorer href, or /address/ link forms rather than relying on one fixed byte offset.
+    const nearby = html.slice(firstIdx, firstIdx + 30000);
+    const m = nearby.match(/(?:title|href)="(?:https?:\/\/[^"]*\/address\/)?(0x[0-9a-fA-F]{40})"/);
     if (m) maxFull = m[1];
+    // Last-resort match by the exact short-address prefix and suffix from the summary line.
+    if (!maxFull) {
+      const prefix = max[1].slice(0, 6).toLowerCase(), suffix = max[1].slice(-4).toLowerCase();
+      const candidate = [...html.matchAll(/0x[0-9a-fA-F]{40}/g)].map((x) => x[0]).find((a) => a.toLowerCase().startsWith(prefix) && a.toLowerCase().endsWith(suffix));
+      if (candidate) maxFull = candidate;
+    }
   }
   if (!last || !max || rounds.length === 0) throw new Error("ailgns.ai daily recap layout not recognized (speed/max/last)");
   return {

@@ -53,7 +53,14 @@ assert.ok(recap.participants > 0 && recap.depositTransactions >= recap.participa
 assert.ok(recap.firstTimeAddresses >= 0 && recap.firstTimeAddresses <= recap.participants);
 assert.ok(recap.rounds.length >= 1 && recap.rounds.every((r) => r.seconds > 0 && r.fillPct > 0 && /^\d{2}:\d{2}$/.test(r.window)));
 assert.ok(/^\d{1,2}:\d{2}:\d{2}$/.test(recap.lastDepositAt) && recap.maxDepositDai > 0);
-assert.ok(/^0x[0-9a-fA-F]{40}$/.test(recap.maxDepositor));
+  assert.ok(/^0x[0-9a-fA-F]{4}…[0-9a-fA-F]{4}$/.test(recap.maxDepositorShort));
+  // The full address is an enrichment from a title/href. If markup omits it, the page can still
+  // display the official short address; never fail a public deployment for that optional field.
+  if (recap.maxDepositor != null) {
+    assert.ok(/^0x[0-9a-fA-F]{40}$/.test(recap.maxDepositor));
+    assert.ok(recap.maxDepositor.toLowerCase().startsWith(recap.maxDepositorShort.slice(0, 6).toLowerCase()));
+    assert.ok(recap.maxDepositor.toLowerCase().endsWith(recap.maxDepositorShort.slice(-4).toLowerCase()));
+  }
 
 // 流向数据应按时间/区块倒序；统计应与事件重算一致
 for (let i = 1; i < snap.events.length; i++) assert.ok(snap.events[i - 1].block >= snap.events[i].block, "事件需按区块倒序");
