@@ -21,6 +21,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -35,7 +36,22 @@ jobs:
         run: npm ci
 
       - name: Collect live AiLGNS, OTC and P-level snapshot
+        id: collect
+        continue-on-error: true
         run: node src/collector.js
+        env:
+          # Shared GitHub runners can be rate-limited by public RPC gateways: use smaller ranges,
+          # lower concurrency, and let collector rotate endpoints with backoff.
+          SCAN_CHUNK_BLOCKS: "2500"
+          SCAN_CONCURRENCY: "2"
+          RECEIPT_CONCURRENCY: "5"
+
+      - name: Warn if live collection failed
+        if: steps.collect.outcome == 'failure'
+        run: |
+          echo "::warning title=Collector failed::Latest collection failed; deploying the last checked-in snapshot. The next scheduled run will retry. The page shows the real snapshot age."
+          echo "Last checked-in snapshot age:"
+          node -e "const s=require('./data/snapshot.json'); console.log(s.meta.generatedAt, s.meta.blockNumber)"
 
       - name: Run data smoke test
         run: npm test
@@ -54,6 +70,7 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

@@ -24,6 +24,10 @@ module.exports = {
   WINDOW_HOURS: Number(process.env.WINDOW_HOURS || 24),
   OTC_WINDOW_HOURS: Number(process.env.OTC_WINDOW_HOURS || 24),
   REFRESH_MS: Number(process.env.REFRESH_MS || 180000),
+  // Local defaults stay fast. GitHub Actions uses gentler values to avoid shared-runner RPC throttling.
+  SCAN_CHUNK_BLOCKS: Number(process.env.SCAN_CHUNK_BLOCKS || 4000),
+  SCAN_CONCURRENCY: Number(process.env.SCAN_CONCURRENCY || 3),
+  RECEIPT_CONCURRENCY: Number(process.env.RECEIPT_CONCURRENCY || 7),
   THRESHOLDS: {
     coreAi: 20000,
     watchAi: 100,

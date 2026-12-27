@@ -18,22 +18,43 @@ async function fetchJson(url, { retries = 3, timeoutMs = 30000, headers = {} } =
   throw last;
 }
 
-async function rpc(url, method, params, { retries = 3, timeoutMs = 45000 } = {}) {
+async function rpc(url, method, params, {
+  retries = 5,
+  timeoutMs = 45000,
+  fallbackUrls = [],
+  minDelayMs = 600,
+  maxDelayMs = 8000,
+} = {}) {
   let last;
+  const urls = [url, ...fallbackUrls.filter((u) => u && u !== url)];
   for (let i = 0; i < retries; i++) {
+    const target = urls[i % urls.length];
     try {
-      const res = await fetch(url, {
+      const res = await fetch(target, {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: { "content-type": "application/json", accept: "application/json", "user-agent": "aiLGNS-whale-radar/1.0" },
         body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
         signal: AbortSignal.timeout(timeoutMs),
       });
-      const json = await res.json();
+      // Public RPC gateways occasionally answer with an HTML timeout/rate-limit page.
+      // Read text first so the error is explicit and can be retried on another endpoint.
+      const text = await res.text();
+      let json;
+      try {
+        json = JSON.parse(text);
+      } catch {
+        const snippet = text.replace(/\s+/g, " ").trim().slice(0, 110);
+        throw new Error(`${method}: non-JSON RPC response (HTTP ${res.status}) from ${target}: ${snippet}`);
+      }
       if (json.error) throw new Error(`${method}: ${json.error.message || JSON.stringify(json.error)}`);
+      if (!res.ok) throw new Error(`${method}: HTTP ${res.status} from ${target}`);
       return json.result;
     } catch (e) {
-      last = e;
-      if (i + 1 < retries) await delay(350 * (i + 1));
+      last = new Error(`${method} failed on ${target}: ${e.message || e}`, { cause: e });
+      if (i + 1 < retries) {
+        const backoff = Math.min(maxDelayMs, minDelayMs * Math.pow(1.65, i));
+        await delay(Math.round(backoff + Math.random() * 250));
+      }
     }
   }
   throw last;

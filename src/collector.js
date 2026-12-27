@@ -16,6 +16,22 @@ const MINT_TOPIC = ethers.id("Mint(address,uint256,uint256)");
 const BURN_TOPIC = ethers.id("Burn(address,uint256,uint256,address)");
 const ORDER_FILLED_TOPIC = OTC_IFACE.getEvent("OrderFilled").topicHash;
 const ZERO = "0x0000000000000000000000000000000000000000";
+// Public gateways can intermittently return HTML rate-limit/timeout pages (especially from
+// shared CI runners). Rotate RPC endpoints with backoff; the caller may split a range on failure.
+const RPC_READ_OPTIONS = {
+  fallbackUrls: CFG.RPC_FALLBACKS,
+  retries: 8,
+  timeoutMs: 30000,
+  minDelayMs: 800,
+  maxDelayMs: 9000,
+};
+const RPC_RECEIPT_OPTIONS = {
+  fallbackUrls: CFG.RPC_FALLBACKS,
+  retries: 5,
+  timeoutMs: 25000,
+  minDelayMs: 450,
+  maxDelayMs: 3500,
+};
 
 const CATEGORY_LABELS = {
   dex_buy: "DEX 买入",
@@ -79,7 +95,8 @@ async function fetchHolders(labelBook, totalSupply) {
 let sharedPrice = 0;
 
 async function scanTransferCandidates(fromBlock, toBlock, trackedSet) {
-  const ranges = chunkRanges(fromBlock, toBlock, 4000);
+  // Smaller ranges are gentler on gateways and make a single failed request cheaper to retry.
+  const ranges = chunkRanges(fromBlock, toBlock, CFG.SCAN_CHUNK_BLOCKS);
   const candidates = new Map();
   const eventThresholdRaw = BigInt(CFG.THRESHOLDS.eventAi) * 10n ** 18n;
   const notableRaw = BigInt(CFG.THRESHOLDS.notableTradeAi) * 10n ** 18n;
@@ -88,17 +105,25 @@ async function scanTransferCandidates(fromBlock, toBlock, trackedSet) {
   let done = 0;
   const startedAt = Date.now();
   const isMarketVenue = (a) => Boolean(CFG.POOLS[a]) || a === lower(CFG.OTC);
+  async function getTransferLogs(a, b, depth = 0) {
+    try {
+      return await rpc(CFG.RPC_URL, "eth_getLogs", [
+        { address: CFG.TOKEN, fromBlock: hex(a), toBlock: hex(b), topics: [TRANSFER_TOPIC] },
+      ], RPC_READ_OPTIONS);
+    } catch (e) {
+      if (b <= a || depth >= 2) throw e;
+      const mid = Math.floor((a + b) / 2);
+      logStep(`区块 ${a}-${b} 日志读取失败，拆成两段再试：${String(e.message).slice(0, 130)}`);
+      // Run the two halves sequentially so this recovery path does not add more concurrency.
+      const left = await getTransferLogs(a, mid, depth + 1);
+      const right = await getTransferLogs(mid + 1, b, depth + 1);
+      return [...left, ...right];
+    }
+  }
   async function worker() {
     while (cursor < ranges.length) {
       const [a, b] = ranges[cursor++];
-      const logs = await rpc(CFG.RPC_URL, "eth_getLogs", [
-        {
-          address: CFG.TOKEN,
-          fromBlock: hex(a),
-          toBlock: hex(b),
-          topics: [TRANSFER_TOPIC],
-        },
-      ]);
+      const logs = await getTransferLogs(a, b);
       for (const log of logs) {
         const from = addrFromTopic(log.topics[1]);
         const to = addrFromTopic(log.topics[2]);
@@ -124,7 +149,7 @@ async function scanTransferCandidates(fromBlock, toBlock, trackedSet) {
       }
     }
   }
-  await Promise.all(Array.from({ length: 3 }, () => worker()));
+  await Promise.all(Array.from({ length: CFG.SCAN_CONCURRENCY }, () => worker()));
   return {
     candidates: [...candidates.values()],
     stats: {
@@ -168,9 +193,9 @@ function pickCounterparty(net, actor, labels) {
 async function fetchReceipts(candidates) {
   let ok = 0;
   const errors = [];
-  const receipts = await mapLimit(candidates, 7, async (c) => {
+  const receipts = await mapLimit(candidates, CFG.RECEIPT_CONCURRENCY, async (c) => {
     try {
-      const r = await rpc(CFG.RPC_URL, "eth_getTransactionReceipt", [c.txHash], { timeoutMs: 30000 });
+      const r = await rpc(CFG.RPC_URL, "eth_getTransactionReceipt", [c.txHash], RPC_RECEIPT_OPTIONS);
       if (!r) throw new Error("empty receipt");
       ok++;
       return r;
@@ -185,9 +210,9 @@ async function fetchReceipts(candidates) {
 async function fetchBlockTimes(blockNumbers) {
   const numbers = [...new Set(blockNumbers.map((x) => Number(x)))];
   const map = new Map();
-  await mapLimit(numbers, 8, async (bn) => {
+  await mapLimit(numbers, 5, async (bn) => {
     try {
-      const b = await rpc(CFG.RPC_URL, "eth_getBlockByNumber", [hex(bn), false]);
+      const b = await rpc(CFG.RPC_URL, "eth_getBlockByNumber", [hex(bn), false], RPC_RECEIPT_OPTIONS);
       map.set(bn, Number(b.timestamp));
     } catch (e) {
       map.set(bn, 0);
