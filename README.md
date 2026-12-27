@@ -105,6 +105,9 @@ Anubis 链上 AiLGNS 大户持仓与资金流向监测站。只读公开链上�
 - Pages 是纯静态：`dist/runtime-config.js` 把前端切到 `static` 模式，读取 `data/snapshot.json` + `data/otc.json`；顶部按钮变为「重新加载最新已发布快照」，不会也不能触发 GitHub Actions。
 - 仓库里检入的 `data/*.json` 是当前/种子快照；每次 Actions 发布会把当次新采集的数据打进 Pages artifact，不回写、不污染 git 历史。
 - 本地 `npm start` 仍然是 API 模式：可直接 `POST /api/refresh`，每 180 秒自动采集，功能比静态版多。
+- **部署实测（2026-12-27）**：GitHub Actions [run 52063687354](https://github.com/caoge990/ailgns-whale-radar/actions/runs/52063687354) 的采集、冒烟测试、构建、上传、Pages 部署全部成功；公网 Edge 实测静态数据、P等级、50 行大户榜、抽屉与手机布局无脚本错误、无横向溢出。
+
+公网亮色版实拍：[总览](docs/preview/online-flow.png)、[P 等级](docs/preview/online-levels.png)、[手机](docs/preview/online-mobile-flow.png)。
 
 ## 运行
 
