@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "overview": {
+    "fetchedAt": "2026-12-27T04:47:14.370Z",
+    "data": {
+      "currentDay": 91,
+      "day": 90,
+      "evaluated": 543149,
+      "distribution": [
+        {
+          "level": 0,
+          "members": 542592
+        },
+        {
+          "level": 1,
+          "members": 421
+        },
+        {
+          "level": 2,
+          "members": 105
+        },
+        {
+          "level": 3,
+          "members": 25
+        },
+        {
+          "level": 4,
+          "members": 4
+        },
+        {
+          "level": 5,
+          "members": 2
+        },
+        {
+          "level": 6,
+          "members": 0
+        },
+        {
+          "level": 7,
+          "members": 0
+        }
+      ],
+      "thresholds": [
+        {
+          "level": 1,
+          "veUsd": "1000",
+          "zoneUsd": "50000",
+          "contains": null
+        },
+        {
+          "level": 2,
+          "veUsd": "3000",
+          "zoneUsd": "150000",
+          "contains": null
+        },
+        {
+          "level": 3,
+          "veUsd": "5000",
+          "zoneUsd": "500000",
+          "contains": null
+        },
+        {
+          "level": 4,
+          "veUsd": "8000",
+          "zoneUsd": "1500000",
+          "contains": null
+        },
+        {
+          "level": 5,
+          "veUsd": "10000",
+          "zoneUsd": "4000000",
+          "contains": null
+        },
+        {
+          "level": 6,
+          "veUsd": "15000",
+          "zoneUsd": null,
+          "contains": 5
+        },
+        {
+          "level": 7,
+          "veUsd": "20000",
+          "zoneUsd": null,
+          "contains": 6
+        }
+      ]
+    }
+  },
+  "addresses": {
+    "0x5f717b03dbc1dc32725fdfb1e47043cbb6b5edab": {
+      "fetchedAt": "2026-12-27T04:47:15.139Z",
+      "data": {
+        "evaluated": false,
+        "level": null,
+        "veUsd": null,
+        "selfPower": null,
+        "zones": null,
+        "directCount": null,
+        "reason": null,
+        "lastEvaluatedDay": null,
+        "currentDay": 91
+      }
+    },
+    "0xe98f3366ac45a799531e5e779079b364fabccc00": {
+      "fetchedAt": "2026-12-27T04:47:15.139Z",
+      "data": {
+        "evaluated": false,
+        "level": null,
+        "veUsd": null,
+        "selfPower": null,
+        "zones": null,
+        "directCount": null,
+        "reason": null,
+        "lastEvaluatedDay": null,
+        "currentDay": 91
+      }
+    },
+    "0x24853e9303ed3f98ad886645b7c047b5f9898c5d": {
+      "fetchedAt": "2026-12-27T04:47:15.139Z",
+      "data": {
+        "evaluated": true,
+        "level": 0,
+        "veUsd": "0.000000000000000000",
+        "selfPower": "423.759843165361671703",
+        "zones": [
+          "0.000000000000000000",
+          "0.000000000000000000",
+          "0.000000000000000000"
+        ],
+        "directCount": 16,
+        "reason": "ve_below_p1",
+        "lastEvaluatedDay": 90,
+        "currentDay": 91
+      }
+    }
+  }
+}
