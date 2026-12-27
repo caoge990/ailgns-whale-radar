@@ -21,6 +21,7 @@
     otcFillThreshold: 1000,
     drawerAddress: null,
     refreshing: false,
+    health: null,
   };
 
   const safe = (v) =>
@@ -315,7 +316,7 @@
         ? `<div class="empty-icon">∅</div><b>当前窗口没有单笔 ≥ ${s.thresholds.eventAi} AiLGNS 的动作</b><span>这是“单笔触发大单”线；下方门槛可改用全市场活跃成交或 OTC 大单。</span>`
         : `<div class="empty-icon">∅</div><b>当前筛选下没有记录</b><span>试一下更长的窗口、清除搜索，或换一个动作筛选。</span>`;
     }
-    setText("flowFootNote", `显示 ${slice.length} / ${arr.length} 条 · 全窗口共解码 ${s.events.length} 条（跟踪大户 ${tracked.length}）· ${s.thresholds.windowHours}h`);
+    setText("flowFootNote", `显示 ${slice.length} / ${arr.length} 条 · 全窗口共解码 ${s.events.length} 条（跟踪大户 ${tracked.length}）· ${s.meta.windowHours}h`);
     $("#flowMoreBtn").style.visibility = slice.length < arr.length ? "visible" : "hidden";
   }
 
@@ -575,6 +576,27 @@
         </div>
       </div>
     `);
+    const meta = data.meta || {};
+    setHtml("levelsSync", `
+      <div class="levels-sync-list">
+        <div class="sync-row"><span>数据本次抓取</span><b>${timeAgo(data.fetchedAt || s.meta.generatedAt)}</b></div>
+        <div class="sync-row"><span>官方评估日</span><b>第 ${ov.evaluationDay ?? ov.day ?? "—"} 日</b></div>
+        <div class="sync-row"><span>大户 P 等级请求</span><b>${s.whales.length - (meta.failedAddresses || 0)} / ${s.whales.length} 成功</b></div>
+        <div class="sync-row"><span>更新方式</span><b>随监测快照自动刷新</b></div>
+        <div class="sync-row"><span>P等级缓存</span><b>最长 5 分钟</b></div>
+        <div class="sync-row"><span>下次采集</span><b id="syncNext">${nextRefreshText()}</b></div>
+      </div>
+      <p style="margin-top:12px">数据源：<a class="tx-link" style="color:var(--muted)" href="https://awakehelix.io/api/v1/level" target="_blank" rel="noreferrer">awakehelix.io/api/v1/level ↗</a></p>
+    `);
+  }
+
+  function nextRefreshText() {
+    const h = state.health;
+    if (!h) return "查看中…";
+    if (!h.nextRefreshAt) return h.refreshSeconds ? "即将安排…" : "自动刷新已关闭";
+    const sec = Math.max(0, Math.round((new Date(h.nextRefreshAt).getTime() - Date.now()) / 1000));
+    if (sec <= 0) return "即将开始";
+    return sec >= 60 ? `约 ${Math.floor(sec / 60)} 分 ${sec % 60} 秒后` : `约 ${sec} 秒后`;
   }
 
   // -------------------- DRAWER --------------------
@@ -642,7 +664,7 @@
         <button class="drawer-action" type="button" data-copy-filter="${safe(a)}">在流水中搜索此地址</button>
       </div>
       <div class="drawer-section">
-        <h3>近 ${s.thresholds.windowHours}h 资金动作 <span>${events.length} 条</span></h3>
+        <h3>近 ${s.meta.windowHours}h 资金动作 <span>${events.length} 条</span></h3>
         ${events.length ? `<div class="drawer-events">${events.slice(0, 60).map((e) => {
           const t = beijing(e.timestamp);
           const tone = TONE[e.category] || "transfer";
@@ -651,7 +673,7 @@
             <div class="drawer-event-main"><b><span class="badge ${tone}">${safe(e.categoryLabel)}</span></b><small>${safe(e.counterpartyLabel || e.counterparty || "—")} · <a class="tx-link" href="${EXPLORER}/tx/${safe(e.txHash)}" target="_blank" rel="noreferrer">${safe(short(e.txHash))} ↗</a></small></div>
             <div class="drawer-event-amount ${e.direction === "in" ? "pos" : "neg"}">${e.direction === "in" ? "+" : "−"}${fmtAi(e.amountAi, 3)} Ai</div>
           </div>`;
-        }).join("")}</div>` : `<div class="drawer-empty">近 ${s.thresholds.windowHours} 小时没有该地址被捕获的动作。</div>`}
+        }).join("")}</div>` : `<div class="drawer-empty">近 ${s.meta.windowHours} 小时没有该地址被捕获的动作。</div>`}
       </div>
       <div class="drawer-note">“净流向”只是 AiLGNS 转入与转出的差，不等于盈亏。普通钱包间的转账可能只是内部换仓；FEE_EXEMPT 地址的高频买卖也不代表单边看涨。</div>
     `);
@@ -744,6 +766,7 @@
   async function updateLive() {
     try {
       const h = await fetch("/api/health", { cache: "no-store" }).then((r) => r.json());
+      state.health = h;
       const live = $("#liveChip");
       if (h.collecting) { setText("liveText", "正在刷新链上数据…"); live.classList.add("is-busy"); }
       else {
@@ -751,6 +774,8 @@
         setText("liveText", `更新于 ${timeAgo(state.snapshot?.meta.generatedAt || h.lastSuccess)}`);
       }
       $("#refreshBtn").disabled = state.refreshing || h.collecting;
+      const syncNext = $("#syncNext");
+      if (syncNext) syncNext.textContent = nextRefreshText();
     } catch {}
   }
 

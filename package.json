@@ -7,7 +7,8 @@
     "start": "node src/server.js",
     "serve": "node src/server.js",
     "collect": "node src/collector.js",
-    "otc": "node src/otc.js"
+    "otc": "node src/otc.js",
+    "test": "node scripts/smoke-test.cjs"
   },
   "keywords": [],
   "author": "",

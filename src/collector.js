@@ -5,6 +5,7 @@ const CFG = require("./config");
 const { fetchJson, rpc, mapLimit, addrFromTopic, chunkRanges, hex, lower, short } = require("./helpers");
 const { buildLabelBook, classifyHolder } = require("./labels");
 const { collectOtc } = require("./otc");
+const { collectLevels } = require("./levels");
 
 const OTC_ABI = require("./abis/otc.json");
 const OTC_IFACE = new ethers.Interface(OTC_ABI);
@@ -377,6 +378,13 @@ async function collectSnapshot() {
       ...h,
       kind: labelBook.get(h.addressLower)?.kind || (h.isContract ? "contract" : "protocol"),
     }));
+  // P 等级是独立的官方评估数据。让它与耗时的日志回执扫描并行读取，最后合并进同一个快照。
+  let pLevelsError = null;
+  const pLevelsPromise = collectLevels(whales.map((w) => w.address)).catch((e) => {
+    pLevelsError = e.message || String(e);
+    logStep(`P 等级读取失败（不影响大户与流向采集）：${pLevelsError}`);
+    return null;
+  });
   const totalTransferWindow = CFG.WINDOW_HOURS * 3600;
   const fromBlock = Math.max(0, block.number - totalTransferWindow + 1);
   logStep(`扫描近 ${CFG.WINDOW_HOURS} 小时 AiLGNS Transfer 日志：区块 ${fromBlock} → ${block.number}`);
@@ -392,6 +400,14 @@ async function collectSnapshot() {
     events.push(...analyzeReceipt(receipt, ts, ctx));
   }
   events.sort((a, b) => b.block - a.block || b.id.localeCompare(a.id));
+  const pLevels = await pLevelsPromise;
+  if (pLevels) {
+    for (const w of whales) {
+      const info = pLevels.byAddress[w.addressLower] || null;
+      w.pLevelInfo = info;
+      w.pLevel = info?.evaluated ? info.level : null;
+    }
+  }
 
   const emptyStats = () => ({
     inflowAi: 0, outflowAi: 0, netFlowAi: 0,
@@ -448,6 +464,7 @@ async function collectSnapshot() {
       receiptsDecoded: receipts.length - errors.length,
       receiptErrors: errors.length,
       receiptErrorSamples: errors.slice(0, 3),
+      pLevelsError,
       sourceNote: "持币榜来自 Blockscout，再按链上余额校验；流量由 AiLGNS Transfer 日志与交易回执解码。",
       dataSources: {
         holders: `${CFG.BLOCKSCOUT}/tokens/${CFG.TOKEN}/holders`,
@@ -506,6 +523,7 @@ async function collectSnapshot() {
     },
     whales,
     protocolHolders: protocolHolders.slice(0, 30),
+    pLevels,
     events,
     categoryLabels: CATEGORY_LABELS,
   };
