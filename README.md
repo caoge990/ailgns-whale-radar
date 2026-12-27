@@ -2,7 +2,11 @@
 
 Anubis 链上 AiLGNS 大户持仓与资金流向监测站。只读公开链上数据，不连接钱包、不需要私钥、不执行交易。
 
-**当前本地地址：`http://127.0.0.1:8796/`**（`npm start` 启动）。
+**亮色版已上线 GitHub Pages：[caoge990.github.io/ailgns-whale-radar](https://caoge990.github.io/ailgns-whale-radar/)**
+
+**本地实时控制台：`http://127.0.0.1:8796/`**（`npm start` 启动）。
+
+> 当前 UI 为日光版：暖白纸面 + 松石绿重点色 + 珊瑚红风险色。所有卡片、表格、OTC 订单簿、P 等级图和手机布局均已重新设计。
 
 ![资金流向总览](docs/preview/flow.png)
 
@@ -90,7 +94,17 @@ Anubis 链上 AiLGNS 大户持仓与资金流向监测站。只读公开链上�
 | 04 协议地址 | 协议金库、国库、池子、合约持仓单列 |
 | 05 P 等级总览 | 全网 P0–P7 人数、占比、官方门槛、钱包 P 等级分布、定时更新状态 |
 
-更多截图：`docs/preview/whales.png`、`docs/preview/otc.png`、`docs/preview/levels.png`。
+更多截图：`docs/preview/whales.png`、`docs/preview/otc.png`、`docs/preview/levels.png`、`docs/preview/mobile-flow.png`。
+
+### GitHub Pages 静态模式
+
+- **公网展示**：[https://caoge990.github.io/ailgns-whale-radar/](https://caoge990.github.io/ailgns-whale-radar/)
+- **仓库**：[https://github.com/caoge990/ailgns-whale-radar](https://github.com/caoge990/ailgns-whale-radar)
+- `.github/workflows/pages.yml`：push 到 `main`、手动 `workflow_dispatch`、或 GitHub Actions 定时都会触发：采集最新数据 → `npm test` → 构建 `dist/` 静态站点 → 部署 Pages。
+- Actions 定时表达式为 **每 15 分钟**（UTC cron）。GitHub 的 schedule 不保证准点，繁忙时可能延后；页面顶部始终显示真实的「快照于 X 分钟前」，P 等级总览页也会显示 GitHub Actions 定时方式，不假装是实时。
+- Pages 是纯静态：`dist/runtime-config.js` 把前端切到 `static` 模式，读取 `data/snapshot.json` + `data/otc.json`；顶部按钮变为「重新加载最新已发布快照」，不会也不能触发 GitHub Actions。
+- 仓库里检入的 `data/*.json` 是当前/种子快照；每次 Actions 发布会把当次新采集的数据打进 Pages artifact，不回写、不污染 git 历史。
+- 本地 `npm start` 仍然是 API 模式：可直接 `POST /api/refresh`，每 180 秒自动采集，功能比静态版多。
 
 ## 运行
 
@@ -98,6 +112,7 @@ Anubis 链上 AiLGNS 大户持仓与资金流向监测站。只读公开链上�
 cd E:\deepseekfiles\ailgns-whale-radar
 npm install
 npm run collect     # 立即采集一次：大户榜、24h 流向、OTC、P等级 → data/snapshot.json / data/otc.json / data/p-levels.json
+npm run build:pages # 生成 dist/ 静态站点（GitHub Pages 用）
 npm start           # http://127.0.0.1:8796/ ，并在后台每 180 秒自动采集
 npm test            # 数据一致性 + 服务健康检查（在线检查不可达时只做离线校验）
 ```
@@ -135,6 +150,9 @@ Windows 也可直接双击 `start.cmd`。
 | `src/labels.js` / `src/config.js` | 阈值、协议地址标签、池/合约地址 |
 | `src/server.js` | 静态页面 + API + 定时刷新调度 |
 | `public/` | 零前端依赖的 HTML/CSS/JS 看板 |
+| `public/runtime-config.js` | 本地 API 模式配置；构建 Pages 时覆盖为 static |
+| `scripts/build-pages.cjs` | 复制 public + data → `dist/`，注入静态运行时配置 |
+| `.github/workflows/pages.yml` | 每 15 分钟定时采集、测试、构建并部署 GitHub Pages |
 | `data/snapshot.json` | 最近一次主快照（约 600–700KB） |
 | `data/otc.json` | 最近 OTC 快照 |
 | `data/p-levels.json` | P 等级缓存（独立 TTL） |

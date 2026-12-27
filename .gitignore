@@ -1,5 +1,6 @@
 node_modules/
 logs/
+dist/
 data/*.tmp
 *.log
 data/level-api-sample.json

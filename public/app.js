@@ -6,6 +6,12 @@
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const EXPLORER = "https://browser.anubispace.org";
   const TZ_OFFSET = 8 * 3600 * 1000;
+  const RUNTIME = window.__RADAR_CONFIG__ || { mode: "api" };
+  const STATIC_MODE = RUNTIME.mode === "static";
+  const DATA_FILES = {
+    snapshot: STATIC_MODE ? "./data/snapshot.json" : "/api/snapshot",
+    otc: STATIC_MODE ? "./data/otc.json" : "/api/otc",
+  };
   const state = {
     snapshot: null,
     otc: null,
@@ -185,15 +191,19 @@
 
   async function loadData(showError = false) {
     try {
-      const [snapRes, otcRes] = await Promise.all([fetch("/api/snapshot", { cache: "no-store" }), fetch("/api/otc", { cache: "no-store" })]);
-      if (!snapRes.ok || !otcRes.ok) throw new Error("数据接口暂不可用");
+      const cacheBust = STATIC_MODE ? `?v=${Date.now()}` : "";
+      const [snapRes, otcRes] = await Promise.all([
+        fetch(DATA_FILES.snapshot + cacheBust, { cache: "no-store" }),
+        fetch(DATA_FILES.otc + cacheBust, { cache: "no-store" }),
+      ]);
+      if (!snapRes.ok || !otcRes.ok) throw new Error(STATIC_MODE ? "已发布的数据快照暂不可用" : "数据接口暂不可用");
       const [snap, otc] = await Promise.all([snapRes.json(), otcRes.json()]);
       state.snapshot = snap;
       state.otc = otc;
       renderAll();
       const b = beijing(snap.meta.blockTimestamp);
       setText("liveText", `更新于 ${timeAgo(snap.meta.generatedAt)}`);
-      if (showError) toast("数据已是最新");
+      if (showError) toast(STATIC_MODE ? "已重新加载最新已发布快照" : "数据已是最新");
     } catch (e) {
       setText("liveText", "数据暂不可用");
       if (showError) toast("加载失败：" + e.message);
@@ -582,8 +592,8 @@
         <div class="sync-row"><span>数据本次抓取</span><b>${timeAgo(data.fetchedAt || s.meta.generatedAt)}</b></div>
         <div class="sync-row"><span>官方评估日</span><b>第 ${ov.evaluationDay ?? ov.day ?? "—"} 日</b></div>
         <div class="sync-row"><span>大户 P 等级请求</span><b>${s.whales.length - (meta.failedAddresses || 0)} / ${s.whales.length} 成功</b></div>
-        <div class="sync-row"><span>更新方式</span><b>随监测快照自动刷新</b></div>
-        <div class="sync-row"><span>P等级缓存</span><b>最长 5 分钟</b></div>
+        <div class="sync-row"><span>更新方式</span><b>${STATIC_MODE ? "GitHub Actions 定时采集并发布" : "随监测快照自动刷新"}</b></div>
+        <div class="sync-row"><span>P等级缓存</span><b>${STATIC_MODE ? "随每次发布更新" : "最长 5 分钟"}</b></div>
         <div class="sync-row"><span>下次采集</span><b id="syncNext">${nextRefreshText()}</b></div>
       </div>
       <p style="margin-top:12px">数据源：<a class="tx-link" style="color:var(--muted)" href="https://awakehelix.io/api/v1/level" target="_blank" rel="noreferrer">awakehelix.io/api/v1/level ↗</a></p>
@@ -591,6 +601,7 @@
   }
 
   function nextRefreshText() {
+    if (STATIC_MODE) return RUNTIME.scheduleText || "GitHub Actions 定时更新";
     const h = state.health;
     if (!h) return "查看中…";
     if (!h.nextRefreshAt) return h.refreshSeconds ? "即将安排…" : "自动刷新已关闭";
@@ -741,6 +752,11 @@
     btn.disabled = true;
     btn.classList.add("is-spinning");
     try {
+      if (STATIC_MODE) {
+        await loadData(false);
+        toast("已重新加载最新已发布快照");
+        return;
+      }
       const before = await fetch("/api/health", { cache: "no-store" }).then((r) => r.json());
       const prevAttempt = before.lastAttempt;
       await fetch("/api/refresh", { method: "POST" });
@@ -764,6 +780,16 @@
   }
 
   async function updateLive() {
+    if (STATIC_MODE) {
+      const live = $("#liveChip");
+      if (live) live.classList.remove("is-busy");
+      if (state.snapshot) setText("liveText", `快照于 ${timeAgo(state.snapshot.meta.generatedAt)}`);
+      const btn = $("#refreshBtn");
+      if (btn) btn.disabled = state.refreshing;
+      const syncNext = $("#syncNext");
+      if (syncNext) syncNext.textContent = nextRefreshText();
+      return;
+    }
     try {
       const h = await fetch("/api/health", { cache: "no-store" }).then((r) => r.json());
       state.health = h;
@@ -781,12 +807,18 @@
 
   async function boot() {
     bindEvents();
+    if (STATIC_MODE) {
+      const label = $("#refreshBtn span");
+      if (label) label.textContent = "重新加载";
+      const btn = $("#refreshBtn");
+      if (btn) btn.title = "重新加载最新已发布快照";
+    }
     const initialTab = location.hash.replace("#", "") || "flow";
     if (["flow", "whales", "otc", "protocol", "levels"].includes(initialTab)) switchTab(initialTab, false);
     await loadData(false);
     updateLive();
-    setInterval(() => loadData(false), 30000);
-    setInterval(updateLive, 10000);
+    setInterval(() => loadData(false), STATIC_MODE ? 60000 : 30000);
+    setInterval(updateLive, STATIC_MODE ? 30000 : 10000);
   }
 
   boot();

@@ -8,6 +8,7 @@
     "serve": "node src/server.js",
     "collect": "node src/collector.js",
     "otc": "node src/otc.js",
+    "build:pages": "node scripts/build-pages.cjs",
     "test": "node scripts/smoke-test.cjs"
   },
   "keywords": [],
